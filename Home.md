@@ -6,7 +6,7 @@ Le but étant donc **d’identifier les gènes** qui **contribuent à sa croissa
 
 # Questions
 
-**1)	Define and compare the roles of the chromosome and plasmids in Enterococcus faecium. Why are both included in the defini on of the bacterium's genome?** 
+**1)	Define and compare the roles of the chromosome and plasmids in Enterococcus faecium. Why are both included in the definition on of the bacterium's genome?**
 
 
 **2)	What types of genes are likely found on the chromosome versus the plasmids in Enterococcus faecium? Give examples and explain how they benefit the bacterium.**
@@ -15,4 +15,5 @@ Le but étant donc **d’identifier les gènes** qui **contribuent à sa croissa
 **3)	Explain why it is important to include both chromosomal and plasmid DNA when sequencing and assembling the complete genome of Enterococcus faecium.**
 
  
-**4)	Discuss the importance of plasmids in bacterial evoluon. How can studying plasmids in Enterococcus faecium inform us about the poten al spread of an bio c resistance genes to other bacterial species?**
+**4)	Discuss the importance of plasmids in bacterial evolution. How can studying plasmids in Enterococcus faecium inform us about the potential spread of antibiotic resistance genes to other bacterial species?**
+
