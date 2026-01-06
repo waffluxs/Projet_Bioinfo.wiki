@@ -1,5 +1,6 @@
 * [Acceuil](Home)
 * [1. Résumé de l'article](1. Résumé de l'article)
 * [2. Analysis Workflow](2. Analysis Workflow)
-* [3. Results](3. Results)
+* [3. Methods](3. Methods)
+* [4. Results](4. Results)
 * [Conclusion](Conclusion)
