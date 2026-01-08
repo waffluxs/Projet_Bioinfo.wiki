@@ -5,11 +5,11 @@ Le séquencage du génome complet de la souche E745 de la bactérie E._faecium_ 
 
 - PacBio : Cette technique en comparaison au séquencage précédent, utilise un séquencage SMRT (Single Molecule Real-Time). Cette technique utilise donc l'échantillon d'ADN avec l'aide d'une ADN polymérase qui va lire cet échantillon ...??? Cette technique va au contraire générer de longs reads (10-50kpb) ce qui lui confère la capacité d'être très utilisé pour le séquencage de génome complet de novo puisqu'il permet de réduire les régions répétées tout en gardant une forte précision.
 
-- Nanopore : Ce type de séquencage vient lui faire passer l'échantillon d'ADN directement au travers de nanopores. 
+- Nanopore : Ce type de séquencage vient lui faire passer l'échantillon d'ADN directement au travers de nanopores. Ce type de séquencage permet donc un séquencage en temps réel de longs reads (en kb), avec des appareils qui peuvent être transposable. 
 
 ## Contrôle qualité : 
 
-**Principe :**
+**Principe :** Afin de controler la qualité des reads produits après chaque types de séquencage, le logiciel Fastqc a été utilisé 
 
 **Logiciel :** FastQC
 
