@@ -9,6 +9,7 @@ La première étape de cette analyse est donc le séquencage du génome complet 
 
 ## Contrôle qualité : 
 
+### 1) FastQC
 **Principe :** Afin de controler la qualité des reads produits après chaque types de séquencage, le logiciel Fastqc a été utilisé afin d’évaluer la qualité globale de ces reads avant leur utilisation. Ce logiciel va ainsi mesurer pour chaque read : la qualité de la séquence des bases, des tuiles, le scores de qualité par séquence, le contenu par séquence de base, le contenu par séquence de base GC, le contenu par base de N (base non reconnues), la distribution de la longueur des séquences, le niveaux de duplication des séquences, les séquences surreprésentées, et le contenu des adaptateurs.
 
 **Logiciel :** FastQC
@@ -25,6 +26,23 @@ R1.fastq : input (reads)
 input : fichier fastq  
 output : Rapport html + fichier .zip qui contient les résultats détaillés
 
+### 2) MultiQC
+**Principe :** Après avoir obtenu l'ensemble de la qualité de chaque reads, le logiciel MultiQC va permettre de les rassembler afin d'évaluer la qualité globale des reads et donc de chaque séquencage utilisés. 
+
+**Logiciel :** MultiQC
+
+**Commande :**
+```
+multiqc .
+```
+**Paramètres :**  
+multiqc : logiciel de qualité  
+R1.fastq : input (reads)
+
+**Fichiers d'entrée / sortie :**  
+input : fichiers fastq  
+output : Rapport html
+
 ## Assemblage : 
 
 **Principe :**
@@ -35,10 +53,11 @@ output : Rapport html + fichier .zip qui contient les résultats détaillés
 
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
-# Séquencage :   
+## Séquencage :   
 Cette étape à été réalisé avec la technologie Illumina expliquée précédement.  
 
-# Contrôle qualité : 
+## Contrôle qualité : 
+### 1) FastQC
 Cette étape est similaire à la partie précédente. Le logiciel FastQC à été utilisé pour contrôler la qualité des reads produits.
 
 **Logiciel :** FastQC
@@ -46,6 +65,16 @@ Cette étape est similaire à la partie précédente. Le logiciel FastQC à ét�
 **Commande :**
 ```
 fastqc R1 
+```
+
+### 2) MultiQC
+Cette étape est similaire à la partie précédente. Le logiciel MultiQC à été utilisé pour rassembler la qualité de tous les reads produits.
+
+**Logiciel :** MultiQC
+
+**Commande :**
+```
+multiqc . 
 ```
 
 # Nettoyage : 
