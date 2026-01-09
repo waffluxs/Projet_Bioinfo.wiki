@@ -21,3 +21,12 @@ Un rapport HTML a été obtenu qui est le suivant :
 
 
 ### Analyse : 
+Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, malgrès la présence de bon phred score par bases, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%.
+Ainsi un netoyage de ces reads va être necessaire pour éliminer le reste des adaptateurs ainsi que pour améliorer finalement la qualité globale de ces reads.
+
+## Nettoyage : 
+### Output : 
+
+
+### Analyse : 
+
