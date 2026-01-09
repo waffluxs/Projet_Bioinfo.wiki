@@ -10,7 +10,12 @@ La première étape de cette analyse est donc le séquencage du génome complet 
 ## Contrôle qualité : 
 
 ### 1) FastQC
-**Principe :** Afin de controler la qualité des reads produits après chaque types de séquencage, le logiciel Fastqc a été utilisé afin d’évaluer la qualité globale de ces reads avant leur utilisation. Ce logiciel va ainsi mesurer pour chaque read : la qualité de la séquence des bases, des tuiles, le scores de qualité par séquence, le contenu par séquence de base, le contenu par séquence de base GC, le contenu par base de N (base non reconnues), la distribution de la longueur des séquences, le niveaux de duplication des séquences, les séquences surreprésentées, et le contenu des adaptateurs.
+**Principe :** Afin de controler la qualité des reads produits après chaque types de séquencage, le logiciel Fastqc a été utilisé afin d’évaluer la qualité globale de ces reads avant leur utilisation. Ce logiciel va ainsi mesurer pour chaque read (fichiers fastq) : la qualité de la séquence des bases, des tuiles, le scores de qualité par séquence, le contenu par séquence de base, le contenu par séquence de base GC, le contenu par base de N (base non reconnues), la distribution de la longueur des séquences, le niveaux de duplication des séquences, les séquences surreprésentées, et le contenu des adaptateurs.
+
+**Fichiers d'entrée / sortie :**  
+input : fichier fastq  
+Un fichier fastq est composé d'une structure propre. En effet, 
+output : Rapport html + fichier .zip qui contient les résultats détaillés
 
 **Logiciel :** FastQC
 
@@ -22,9 +27,6 @@ fastqc R1
 fastqc : logiciel de qualité  
 R1.fastq : input (reads)
 
-**Fichiers d'entrée / sortie :**  
-input : fichier fastq  
-output : Rapport html + fichier .zip qui contient les résultats détaillés
 
 ### 2) MultiQC
 **Principe :** Après avoir obtenu l'ensemble de la qualité de chaque reads, le logiciel MultiQC va permettre de les rassembler afin d'évaluer la qualité globale des reads et donc de chaque séquencage utilisés. 
