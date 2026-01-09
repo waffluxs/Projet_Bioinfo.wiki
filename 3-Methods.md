@@ -14,12 +14,16 @@ La première étape de cette analyse est donc le séquencage du génome complet 
 **Logiciel :** FastQC
 
 **Commande :**
-
 ```
 fastqc R1 
 ```
-**Paramètres :**
+**Paramètres :**  
+fastqc : logiciel de qualité  
+R1.fastq : input (reads)
 
+**Fichiers d'entrée / sortie :**  
+input : fichier fastq  
+output : Rapport html + fichier .zip qui contient les résultats détaillés
 
 ## Assemblage : 
 
@@ -32,13 +36,17 @@ fastqc R1
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
 # Séquencage :   
+Cette étape à été réalisé avec la technologie Illumina expliquée précédement.  
 
 # Contrôle qualité : 
-**Principe :**
+Cette étape est similaire à la partie précédente. Le logiciel FastQC à été utilisé pour contrôler la qualité des reads produits.
 
 **Logiciel :** FastQC
 
 **Commande :**
+```
+fastqc R1 
+```
 
 # Nettoyage : 
 **Principe :**
