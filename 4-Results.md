@@ -2,7 +2,7 @@
 ## Contrôle qualité :   
 
 ### Output : 
-Après le séquencage des échantillons ADN, la qualité des reads produits à été évaluée avec le logiciel FastQC.
+Après le séquencage des échantillons ADN, la qualité des reads produits à été évaluée avec le logiciel FastQC puis avec MultiQC.
 En sortie, les 3 fichiers HTML suivant ont été produits :  
 (fichier 1)  
 (fichier 2)  
@@ -16,6 +16,8 @@ Ainsi, nous avons donc utiliser les reads obtenus avec le séquencage par Illumi
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
 ### Output : 
+Après séquencage de transcriptome de la même souche bactérienne par Illumina, la qualité des reads a aussi été évaluée avec FastQC puis avec MultiQC comme précédemment.
+Un rapport HTML a été obtenu qui est le suivant : 
 
 
 ### Analyse : 
