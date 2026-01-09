@@ -1,22 +1,22 @@
 #  1. Assemblage du génome complet et étude des gènes
 ## Séquecage : 
-Le séquencage du génome complet de la souche E745 de la bactérie E._faecium_ à été réalisé grâce à 3 technologies différentes : 
-- Illumina : Cette technique de séquencage est basé sur du séquencage en synthèse. En effet, l'échantillon d'ADN va être fragmenté puis fixé à une surface appellé flow cell avant d'être amplifié et séquencé base par base grâce à des nucléotides fluorescents. Ce type de séquencage permet l'obtention de courts reads (entre 50-300pb) avec une forte précision, à haut débit et à faible cout.
+La première étape de cette analyse est donc le séquencage du génome complet de la souche E745 de la bactérie E._faecium_, qui à donc été réalisé grâce à 3 technologies différentes : 
+- Illumina : Cette technique de séquencage est basé sur du séquencage en synthèse (SBS). En effet, l'échantillon d'ADN va être fragmenté puis fixé à une surface appellé flow cell avant d'être amplifié et séquencé base par base grâce à des nucléotides fluorescents. Ce type de séquencage permet l'obtention de courts reads (entre 50-300pb) avec une forte précision de 99,9%, un haut débit et à faible cout. Cependant, cette technique va lutter contre les régions répétitives et riches en bases G et C.
 
-- PacBio : Cette technique en comparaison au séquencage précédent, utilise un séquencage SMRT (Single Molecule Real-Time). Cette technique utilise donc l'échantillon d'ADN avec l'aide d'une ADN polymérase qui va lire cet échantillon ...??? Cette technique va au contraire générer de longs reads (10-50kpb) ce qui lui confère la capacité d'être très utilisé pour le séquencage de génome complet de novo puisqu'il permet de réduire les régions répétées tout en gardant une certaine précision avec un taux de 10-15%.
+- PacBio : En comparaison a la technique précédente, elle utilise un séquencage SMRT (Single Molecule Real-Time). Cette technique utilise donc une ADN polymérase qui va permettre l'incorporation de nucléotides fluorescents sur l'échantillon d'ADN en temps réel. Cette technique va donc générer de longs reads (10-50kb) ce qui lui confère la capacité d'être très utilisé pour le séquencage de génome complet de novo puisqu'il permet de réduire les régions répétées tout en gardant une forte précision (99%). Cette technique vient donc compléter le séquencage réalisé avec Illumina.
 
-- Nanopore : Ce type de séquencage vient lui faire passer l'échantillon d'ADN directement au travers de nanopores. Ce type de séquencage permet donc un séquencage en temps réel de longs reads (en kb), avec des appareils qui peuvent être transposable. 
+- Nanopore : Ce type de séquencage vient quant à lui, faire passer l'échantillon d'ADN directement au travers de nanopores et mesure les changements de courants. Ce type de séquencage permet donc un séquencage en temps réel de longs reads (plus de 2Mb) avec une précision plus faible que les autres types de séquencage mais reste assez élevé (85-95%) pour une machine pouvant être transposable. Le taux d'erreur nécessite donc quand même des corrections.
 
 ## Contrôle qualité : 
 
-**Principe :** Afin de controler la qualité des reads produits après chaque types de séquencage, le logiciel Fastqc a été utilisé afin d’évaluer la qualité globale de ces reads avant leur utilisation.
+**Principe :** Afin de controler la qualité des reads produits après chaque types de séquencage, le logiciel Fastqc a été utilisé afin d’évaluer la qualité globale de ces reads avant leur utilisation. Ce logiciel va ainsi mesurer pour chaque read : la qualité de la séquence des bases, des tuiles, le scores de qualité par séquence, le contenu par séquence de base, le contenu par séquence de base GC, le contenu par base de N (base non reconnues), la distribution de la longueur des séquences, le niveaux de duplication des séquences, les séquences surreprésentées, et le contenu des adaptateurs.
 
 **Logiciel :** FastQC
 
 **Commande :**
 
 ```
-fastqc R1
+fastqc R1 
 ```
 **Paramètres :**
 
