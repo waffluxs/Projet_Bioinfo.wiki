@@ -20,7 +20,7 @@ Cette faible qualité du séquencage du génome peut etre due à plusieurs cause
 
 La faible qualité analysé pour le séquencage du transcriptome, peut elle aussi être due à plusieurs choses. En effet, comme pour les autres types de séquencages, cela peut venir de la qualité de base de l'échantillon d'ARN. Ce dernier, aurait pu être dégradé ce qui aurait pu entraîner des reads courts et une mauvaise représentation des transcrits. De plus, cela aurait pu venir au niveau de la préparation de la librairie. En effet, une mauvaise conversion de l'ARN en ADNc, une fragmentation excessive ou insuffisante et un biais lors de la PCR peuvent e^tre des causes possibles. Une mauvaise qualité peut aussi être due une baisse de la qualité en fin de read, la présence de contamination ou une duplication excessives de reads par une amplification trop importante. La présence d'adaptateurs non retirée sur les séquence est aussi et surement la cause la plus majeures de cette mauvaise qualité. 
 
-
+Une mauvaise qualité de ces séquencage peut donc avoir plusieurs conséquences par la suite. En effet, cela peut engendrer un assemblage fragmenté mais aussi une mauvaise reconstruction des plasmides et une difficulté à identifier correctement les gènes impliqués dans la résistance ou l’adaptation au sérum.
 
 ## Mapping : 
 
