@@ -29,7 +29,7 @@ R1.fastq : input (reads)
 
 
 ### 2) MultiQC
-**Principe :** Après avoir obtenu l'ensemble de la qualité de chaque reads, le logiciel MultiQC va permettre de les rassembler afin d'évaluer la qualité globale des reads et donc de chaque séquencage utilisés. 
+**Principe :** Après avoir obtenu l'ensemble de la qualité de chaque reads avec FastQC, le logiciel MultiQC va permettre de les rassembler afin d'évaluer la qualité globale de ces reads et donc de chaque séquencage utilisés. 
 
 **Logiciel :** MultiQC
 
@@ -39,7 +39,7 @@ multiqc .
 ```
 **Paramètres :**  
 multiqc : logiciel de qualité  
-R1.fastq : input (reads)
+. : tous les inputs (reads) du fichier dans lequel on est.
 
 **Fichiers d'entrée / sortie :**  
 input : fichiers fastq  
@@ -56,7 +56,7 @@ output : Rapport html
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
 ## Séquencage :   
-Cette étape à été réalisé avec la technologie Illumina expliquée précédement.  
+Cette étape à été réalisé avec la technologie Illumina comme expliquée précédement.  
 
 ## Contrôle qualité : 
 ### 1) FastQC
@@ -79,11 +79,34 @@ Cette étape est similaire à la partie précédente. Le logiciel MultiQC à ét
 multiqc . 
 ```
 
-# Nettoyage : 
-**Principe :**
+## Nettoyage : 
+**Principe :** Si une mauvaise qualitée des reads est perçu, un nettoyage peut être réalisé avec différents logiciels afin d'augmenter leur qualité finale. En effet, ici c'est le logiciel Trimmomatic que nous avons utilisé afin d'enlever la mauvaise qualité des reads et surtout au niveau des adaptateurs. Avec une technologie de séquencage utilisant Illumina il est en effet possible que les adaptateurs insérées on put resté sur la séquence. Ainsi nous avons enlver au mieux cette partie restante.
 
 **Logiciel :** Trimmomatic
 
 **Commande :**
+```
+java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsampled_1.fastq.gz ../../rawdata/transcriptome/ERR1797969.subsampled_2.fastq.gz output69_R1.fastq output69_R1_s.fastq output69_R2.fatsq output69_R2_s.fastq ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+```
 
-# Contrôle qualité : 
+## Contrôle qualité : 
+### 1) FastQC
+Cette étape est similaire à la partie précédente. Le logiciel FastQC à été utilisé pour contrôler la qualité des reads produits.
+
+**Logiciel :** FastQC
+
+**Commande :**
+```
+fastqc output69_R1.fastq output69_R2.fatsq -o ../
+```
+
+### 2) MultiQC
+Cette étape est similaire à la partie précédente. Le logiciel MultiQC à été utilisé pour rassembler la qualité de tous les reads produits.
+
+**Logiciel :** MultiQC
+
+**Commande :**
+```
+multiqc . 
+```
+
