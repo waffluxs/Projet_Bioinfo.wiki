@@ -8,10 +8,19 @@ En sortie, les 3 fichiers HTML suivant ont été produits :
 (fichier 2)  
 (fichier 3)  
 
+La qualité des reads est calculée grâce à un Phred score. En effet, dans un fichier fastq, la qualité est décrite au niveau de la quatrième lignes par reads, par des caractères où chacun d'entre eux correspond à la qualité d’une base. Chaque caractère est associé à un score Phred. Par exemple le caractère "!" est associé au score de 0. Ainsi, plus le score est élevé et plus la base est fiable. Les logiciels de qualité regarde donc ce score est en mesure d'autres paramètres tous regroupé dans ces rapports.
+
 ### Analyse :  
-Après analyse de ces derniers, le séquencage par Illumina a été de bonne qualité puisque en effet, il a montré une bonne qulité (donc un bon score) dans toutes les catégories d'analyses. 
-Au contraire, les analyses des séquencage utilisant PacBio et Nanopores, ont montré une qualité faible à moyenne des reads. En effet, tous les reads disposent d'un phred score inférieur à 20 montrant tout d'abord une mauvaise qualité du séquencage. Pour les pourcentages de chaques bases, les résultats montrent dans le séquencage avec Nanopore obtient une différences moyenne qui affecte la qualité globale mais une bonne qualité de ce paramètre avec PacBio surement parce que cette méthode permet d'éviter les régions répétées. Cependant, au niveau de la différence en GC, une mauvaise qualité est également témoignée au vu de la forte différence entre les distributions réelles et théoriques qui est supérieure à 30%. Une mauvaise qualité est aussi percu au niveau de la distribution des longueurs des reads qui est importantes pour les 2 types de séquencages, mais aussi au niveau des séquences surreprésentées.
-Ainsi, nous avons donc utiliser les reads obtenus avec le séquencage par Illumina, car il représente une meilleure qualité que les 2 autres types de séquencage.
+Après analyse des rapports produits, le séquencage par Illumina a été de bonne qualité puisque en effet, il a montré une bonne qulité (donc un bon score) dans toutes les catégories d'analyses. 
+Au contraire, les analyses des séquencage utilisant PacBio et Nanopores, ont montré une qualité faible à moyenne des reads. En effet, tous les reads disposent d'un phred score inférieur à 20 montrant tout d'abord une mauvaise qualité du séquencage. Pour les pourcentages de chaques bases, les résultats montrent dans le séquencage avec Nanopore obtient une différences moyenne qui affecte la qualité globale mais une bonne qualité de ce paramètre avec PacBio surement parce que cette méthode permet d'éviter les régions répétées. Cependant, au niveau de la différence en GC, une mauvaise qualité est également témoignée au vu de la forte différence entre les distributions réelles et théoriques qui est supérieure à 30%. Une mauvaise qualité est aussi percu au niveau de la distribution des longueurs des reads qui est importantes pour les 2 types de séquencages, mais aussi au niveau des séquences surreprésentées.  
+
+Cette faible qualité peut etre due à plusieurs causes. En effet, cela peut tout d'abord être du à la qualité de l'échantillon d'ADN de base qui aurait pu subir trop de modification puisque en effet, il peut etre dégradé, fragmenté ou contaminé ce qui engendrerai des reads plus courts que d'autres, une baisse de la qualité de lecture, des erreurs d’assemblage ou une mauvaise couverture. De plus, ces techniques de séquencage ne nécéssitent pas comme Illumina d'amplification massive ce qui les rend plus sensible aux cassures de l’ADN ou aux impuretés dans l’échantillon comme des contaminations. Enfin, le séquencage avec Pacbio dispose d'un taux d’erreur brut est relativement élevé en comparaison avec Illumina, mais aussi peut commêtre des erreurs d’insertion/suppression fréquentes. En ce qui concerne Nanopore, une faible qualité peut aussi être due à signal électrique bruité ou une qualité du débit de la flowcell et de son état.  
+
+Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour la suite. En effet, cela peut engendrer un assemblage fragmenté, c'est à dire avec beaucoup de contigs, mais aussi une mauvaise reconstruction des plasmides et une difficulté à identifier correctement les gènes impliqués dans la résistance ou l’adaptation au sérum.
+
+**Conclusion :** Ainsi, nous avons donc utiliser les reads obtenus avec le séquencage par Illumina, car il représente une meilleure qualité que les 2 autres types de séquencage.
+
+
 
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
