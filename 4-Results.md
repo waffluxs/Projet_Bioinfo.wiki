@@ -20,7 +20,11 @@ Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour
 
 **Conclusion :** Ainsi, nous avons donc utiliser les reads obtenus avec le séquencage par Illumina, car il représente une meilleure qualité que les 2 autres types de séquencage.
 
+## Assemblage : 
+### Output : 
 
+
+### Analyses : 
 
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
@@ -31,6 +35,7 @@ Un rapport HTML a été obtenu qui est le suivant :
 
 ### Analyses : 
 Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, malgrès la présence de bon phred score par bases, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%.
+
 Ainsi un netoyage de ces reads va être necessaire pour éliminer le reste des adaptateurs ainsi que pour améliorer finalement la qualité globale de ces reads.
 
 ## Nettoyage :  
