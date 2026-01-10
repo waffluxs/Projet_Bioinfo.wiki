@@ -88,6 +88,15 @@ multiqc .
 ```
 java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsampled_1.fastq.gz ../../rawdata/transcriptome/ERR1797969.subsampled_2.fastq.gz output69_R1.fastq output69_R1_s.fastq output69_R2.fatsq output69_R2_s.fastq ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
+**Paramètres :**  
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 : pour enlever les adaptateurs  
+SLIDINGWINDOW:4:15 : pour enlever les bases with average quality below a threshold within a sliding window
+MINLEN:36 : Discards reads shorter than the specified length.
+
+**Fichiers d'entrée / sortie :**  
+input : fichiers fastq  
+output : fichiers fastq trimmed 
+
 
 ## Contrôle qualité : 
 ### 1) FastQC
