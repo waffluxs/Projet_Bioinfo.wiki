@@ -71,7 +71,7 @@ output : dossier contenant un fichier fasta des contigs et un fichier fasta des 
 
 ## Contrôle qualité :  
 ### 1) Quast : 
-**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads ensembles pour voir si cer assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage. En effet Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
+**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads ensembles pour voir si cet assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage. En effet, Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
 
 **Logiciel :** Quast
 
@@ -81,6 +81,10 @@ python3 ../software/quast-5.3.0/quast.py ../alignment/genome/alignment_illumina_
     ../alignement/genome/Pl*/contigs.fasta \
     -r raw_data/genome/E745.fasta \
     -o check_quality/quast_report
+```
+
+```
+python3 ../../../../sequencage/projet_3/quast-5.3.0/quast.py ../../../3_alignement/génome_alignement/alignemennt_readCHR_spades.fasta/contigs.fasta  ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL1.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL2.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL3.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL4.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL5.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL6.fasta -r ../../../1_rawdata/genome/E745.fasta -o quast_report
 ```
 
 **Parameters :**  
@@ -99,11 +103,11 @@ output : rapport HTML
 
 **Commande :**
 ```
-busco -i ../E.koli.V2.fasta -m genome -l bacteria_odb10
+busco -i ../.fasta -m genome -l E745
 ```
 
 **Parameters :**  
--i : specifies the input file
+-i : input fichier fasta (contigs)
 -m : specifies the mode in which BUSCO will operate.
 genome : Indicates that the input is a genome assembly.
 -l : specifies the lineage dataset to be used for the analysis.
