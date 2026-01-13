@@ -39,6 +39,9 @@ L’élimination des reads de mauvaise qualité permet d'améliorer la fiabilit�
 
 
 **4) What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  
+LEADING:n : permet de supprimer les bases au début du read tant que leur qualité est inférieure à n  
+TRAILING:n : permet de supprime les bases à la fin du read tant que leur qualité est inférieure à n  
+SLIDINGWINDOW:window:quality : permet d'enlever les bases avec une qualité moyenne en dessous d'un certain seuil  
 
 
 ## Mapping : 
