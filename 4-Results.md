@@ -20,6 +20,7 @@ Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour
 
 **Conclusion :** Ainsi, nous avons donc utiliser les reads obtenus avec le séquencage par Illumina, car il représente une meilleure qualité que les 2 autres types de séquencage.
 
+
 ## Assemblage : 
 ### Output : 
 Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage par Illumina qui a donné un résultat positif. Ainsi nous avons obtenu un dossier contenant un fichier fasta des contigs et des scaffolds obtenus.
@@ -28,12 +29,15 @@ Après avoir analysé la qualité des reads des 3 types de séquencages, nous av
 ### Analyses : 
 Cette étape repose donc sur le chevauchement de reads entre eux, où les parties identiques ou très similaires sont utilisées pour relier les fragments et former des séquences plus longues : les contigs. Ils constitues donc le regroupement de plusieurs reads. Ces contigs peuvent ensuite être organisés en scaffolds où les parties non reconnues sont taguées avec des 'N' pour 'unknown'. Ce scaffold constitue donc l'assemblage 'final' des reads. Ainsi pour évaluer la qualité de cet assemblage, un contrôle qualité est nécéssaire.
 
+
 ## Contrôle qualité : 
 ### 1) Quast : 
 #### Output : 
-La qualité de l'assemblage a tout d'abord été déterminée avec le logiciel Quast. Ce dernier nous a donc permit d'obtenir un dossier contenant un rapport témoignant de cette qualité, ainsi que d'autres fichiers précisant celle ci.
+La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme référence le fichier (E745.fasta). Ce logiciel nous a donc permit d'obtenir un dossier contenant un rapport HTML témoignant de la qualité de cet assemblage, ainsi que d'autres fichiers précisant cette qualité.
+(fichier html)
 
 #### Analyses: 
+Ainsi, nous avons pu voir dans le rapport HTML produit, que 
 
 
 ### 2) Busco : 
@@ -53,9 +57,9 @@ Un rapport HTML a été obtenu qui est le suivant :
 ### Analyses : 
 Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, malgrès la présence de bon phred score par bases, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%.
 
-
 Cette qualité moyenne peut être due à plusieurs choses. En effet, comme pour les autres types de séquencages, cela peut venir de la qualité de base de l'échantillon d'ARN. Ce dernier, aurait pu être dégradé ce qui aurait pu entraîner des reads courts et une mauvaise représentation des transcrits. De plus, cela aurait pu venir au niveau de la préparation de la librairie. En effet, une mauvaise conversion de l'ARN en ADNc, une fragmentation excessive ou insuffisante et un biais lors de la PCR peuvent e^tre des causes possibles. Une mauvaise qualité peut aussi être due une baisse de la qualité en fin de read, la présence de contamination ou une duplication excessives de reads par une amplification trop importante. La présence d'adaptateurs non retirée sur les séquence est aussi et surement la cause la plus majeures de cette mauvaise qualité.
 Ainsi un netoyage de ces reads va être necessaire pour éliminer le reste des adaptateurs ainsi que pour améliorer finalement la qualité globale de ces reads.
+
 
 ## Nettoyage :  
 Un premier nettoyage des reads du transcriptome à été réalisé avec le fichier (adapteurs.fa) de base, donnant finalement une qualité inchangé par rapport au résultats constaté avant. Ainsi, nous avons testé d'autres adaptateurs chacun leur tour sur les reads afin de voir lequel permettait une meilleure qualité globale des ces derniers. Parmis eux, nous avons essayé les adaptateurs suivants: 
