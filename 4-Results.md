@@ -31,8 +31,10 @@ Cette étape repose donc sur le chevauchement de reads entre eux, où les partie
 ## Contrôle qualité : 
 ### 1) Quast : 
 #### Output : 
+La qualité de l'assemblage a tout d'abord été déterminée avec le logiciel Quast. Ce dernier nous a donc permit d'obtenir un dossier contenant un rapport témoignant de cette qualité, ainsi que d'autres fichiers précisant celle ci.
 
 #### Analyses: 
+
 
 ### 2) Busco : 
 #### Output : 
