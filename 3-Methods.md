@@ -69,7 +69,43 @@ input : fichiers fastq (reads)
 output : dossier contenant un fichier fasta des contigs et un fichier fasta des scaffolds issue de l'assemblage 
 
 ## Contrôle qualité :  
- 
+### 1) Quast : 
+**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads ensembles pour voir si cer assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage. En effet Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
+
+**Logiciel :** Quast
+
+**Commande :**
+```
+python3 quast-5.3.0/quast.py -o QUAST/quast_output -r QUAST/.fasta QUAST/
+```
+
+**Parameters :**  
+-o : output directory
+-r : reference genome parameter.
+.fasta : file containing the genome assembly that you want to assess
+
+**Fichiers d'entrée / sortie :**   
+input : fichiers FASTA
+output : 
+
+### 2) Busco : 
+**Principe :** 
+
+**Logiciel :** Quast
+
+**Commande :**
+```
+
+```
+
+**Parameters :**  
+
+
+**Fichiers d'entrée / sortie :**   
+input : 
+output : 
+
+## Alignement : 
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
 ## Séquencage :   
