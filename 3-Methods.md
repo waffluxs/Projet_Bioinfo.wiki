@@ -1,5 +1,5 @@
 #  1. Assemblage du génome complet et étude des gènes
-## Séquecage : 
+## Séquencage : 
 La première étape de cette analyse est donc le séquencage du génome complet de la souche E745 de la bactérie E._faecium_, qui à donc été réalisé grâce à 3 technologies différentes : 
 - Illumina : Cette technique de séquencage est basé sur du séquencage en synthèse (SBS). En effet, l'échantillon d'ADN va être fragmenté puis fixé à une surface appellé flow cell avant d'être amplifié et séquencé base par base grâce à des nucléotides fluorescents. Ce type de séquencage permet l'obtention de courts reads (entre 50-300pb) avec une forte précision de 99,9%, un haut débit et à faible cout. Cependant, cette technique va lutter contre les régions répétitives et riches en bases G et C.
 
@@ -47,12 +47,29 @@ output : Rapport html + un dossier multiqc_data contenant plus de détails
 
 ## Assemblage : 
 
-**Principe :**
+**Principe :** L'étape de l'assemblage constitue une étape importante de l'analyse. En effet, les échantillons étant séquencé en paired-end, soit le début et la fin de chaque séquence, il faut les reconstituers afin de former le génome. Des logiciels tel que SPAdes ou Canu permettent en effet selon la tailles des reads de les assembler afin de former de plus longues séquences : les contigs. 
+Avec des données en paired-end, le logiciel va donc pouvoir savoir que deux reads R1 et R2 proviennent du même fragment d’ADN et quelle est la distance qui les sépare afin de relier les contigs entre eux et résoudre les zones répétées.  
+Ici nous avons utilisé seulement le logiciel SPAdes car au vu des résultats obtenus au contrôle qualité pour les séquencages avec PacBio et Nanopore, nous avions que les reads d'Illumina de bonne qualité qui sont donc des reads courts.
 
 **Logiciel :** SPAdes
 
 **Commande :**
+```
+spades.py -1 E745.CHR.paired_dat1.fq.gz -2 E745.CHR.paired_dat2.fq.gz -o ../../alignment/genome/genome_illumina.spades
+```
 
+**Parameters :**  
+spade.py : nom du logiciel  
+-1 E745.CHR.paired_dat1.fq.gz : input read forward  
+-2 E745.CHR.paired_dat2.fq.gz : input read reverse  
+-o + nom_nouveau-fichier : spécifier nom et directory de l'output  
+
+**Fichiers d'entrée / sortie :**   
+input : fichiers fastq (reads)  
+output : dossier contenant un fichier fasta des contigs et un fichier fasta des scaffolds issue de l'assemblage 
+
+## Contrôle qualité :  
+ 
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
 ## Séquencage :   
@@ -119,3 +136,14 @@ Cette étape est similaire à la partie précédente. Le logiciel MultiQC à ét
 multiqc . 
 ```
 
+## Assemblage : 
+Cette étape à été faites comme dans la partie précédentes.
+
+**Logiciel :** SPAdes
+
+**Commande :**
+```
+spades.py -1 output69_R1.fastq -2 output69_R2.fastq.fastq -o ../../alignment/transcriptome/transcri.spades
+```
+
+## Contrôle qualité
