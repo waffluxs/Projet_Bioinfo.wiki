@@ -24,6 +24,22 @@ Lors d'un séquencage en paired-end, les reads sont séquencés en paires comme 
 
 Une mauvaise qualité de ces séquencage peut donc avoir plusieurs conséquences par la suite. En effet, cela peut engendrer un assemblage fragmenté mais aussi une mauvaise reconstruction des plasmides et une difficulté à identifier correctement les gènes impliqués dans la résistance ou l’adaptation au sérum.
 
+## Trimmomatic
+**1) How many reads have been discarded after trimming?**   
+Après avoir réalisé le nettoyage sur les reads du transcriptomes, nous avons obtenus : 
+- Nombre total de reads avant trimming : XXXX
+- Nombre de reads conservés après trimming : XXXX
+- Nombre de reads supprimés : XXXX
+Soit environ XX % des reads éliminés.
+
+**2) How can this affect your future analyses and results?**  
+L’élimination des reads de mauvaise qualité permet d'améliorer la fiabilité des résultats. En effet, cela permettra un meilleur alignement des reads sur le génome, une diminutions des erreurs, une quantification plus précise de l’expression génique et des résultats plus fiables.
+
+**3) How is the quality of your data after trimming?**  
+
+
+**4) What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  
+
 
 ## Mapping : 
 
