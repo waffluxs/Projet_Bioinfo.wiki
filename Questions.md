@@ -43,6 +43,44 @@ LEADING:n : permet de supprimer les bases au début du read tant que leur qualit
 TRAILING:n : permet de supprime les bases à la fin du read tant que leur qualité est inférieure à n  
 SLIDINGWINDOW:window:quality : permet d'enlever les bases avec une qualité moyenne en dessous d'un certain seuil  
 
+## Genome Assembly : 
+**1) What’s the genome size ?**  
+
+
+**2) Report from the paper the accession numbers of the submitted sequences.**  
+
+
+**3) How many contigs do you expect? How many do you obtain?**  
+
+
+**4) What is the difference between a ‘contig’ and a ‘unitig’?**  
+
+ 
+**5) What is the difference between a ‘contig’ and a ‘scaffold’?**  
+
+
+**6) What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**  
+
+
+**7) Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**  
+
+
+## Assembly Evaluation : 
+**1)What do measures like N50, N90, etc. mean?**  
+
+ 
+**2)How can they help you evaluate the quality of your assembly?**  
+
+
+**3)Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**  
+
+
+**4)How does your assembly compare with the reference assembly? What can have caused the differences?**  
+
+
+**5)Why do you think your assembly is better/worse than the public one?**  
+
+
 
 ## Mapping : 
 
