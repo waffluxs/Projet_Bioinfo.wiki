@@ -22,9 +22,24 @@ Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour
 
 ## Assemblage : 
 ### Output : 
-
+Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage par Illumina qui a donné un résultat positif. Ainsi nous avons obtenu un dossier contenant un fichier fasta des contigs et des scaffolds obtenus.
+(fichiers)
 
 ### Analyses : 
+Cette étape repose donc sur le chevauchement de reads entre eux, où les parties identiques ou très similaires sont utilisées pour relier les fragments et former des séquences plus longues : les contigs. Ils constitues donc le regroupement de plusieurs reads. Ces contigs peuvent ensuite être organisés en scaffolds où les parties non reconnues sont taguées avec des 'N' pour 'unknown'. Ce scaffold constitue donc l'assemblage 'final' des reads. Ainsi pour évaluer la qualité de cet assemblage, un contrôle qualité est nécéssaire.
+
+## Contrôle qualité : 
+### 1) Quast : 
+#### Output : 
+
+#### Analyses: 
+
+### 2) Busco : 
+#### Output : 
+
+
+#### Analyses : 
+
 
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
