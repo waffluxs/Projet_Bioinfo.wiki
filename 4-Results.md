@@ -53,18 +53,22 @@ Ainsi, c'est l'adaptateur TruSeq3-PE (fichier) qui permettait une meilleure qual
 ### Output : 
 En effet, après analyse de la qualité des reads suite au séquencage, un nettoyage à été fait avec le logiciel Trimmmomatic et avec l'adaptateur TruSeq3-PE.
 Ce nettoyage a donc crée des fichiers paired et des fichiers unpaired pour chaque reads (forward et reverse)
-(fichiers) 
+(fichiers)
 
 ### Analyses : 
-
+En effet, lorsque les séquences sont nettoyées, 2 types de fichiers sont crées par reads : un fichier paired et un fichier unpaired. Ces fichiers permettent ainsi de différencier les séquences qui seront gardées pour la suite et les parties rejetées. Ainsi pour des données en paired-end (forward et reverse), on obtient 4 fichiers de sortie. Les fichiers paired sont donc les fichiers contenant les reads conservés qui seront donc utilisés pour la suite des analyses. Et les fichiers unpaired sont donc les fichiers contenant les reads non conservés. Pour savoir si le nettoyage à été réalisé correctement et si cela a permit d'améliorer la qualité des reads, une étape de controle qualité est requise avec les logiciels FastQC et MultiQC.
 
 ## Contrôle qualité : 
 ### Output : 
-Un fichier MultiQC a donc été généré suite au nettoyage avec le fichier (TruSeq3-PE.fa) et de la production de tous les fichiers FastQC de ces reads.
+Un fichier MultiQC a donc été généré suite au nettoyage avec l'adaptateur (TruSeq3-PE.fa) et la production de tous les fichiers FastQC de ces reads.
 (fichier MultiQC) 
 
 ### Analyses : 
 Après avoir réalisé un nettoyage des séquences avec l'adaptateur TruSeq3-PE, la qualité a de-nouveau été vérifiée avec les logiciels FastQC et MultiQC comme précédemment.  
-En comparant ce rapport avec celui de départ, nous pouvons observer que la qualité globale à largement été affectée positivement. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.
+En comparant ce rapport avec celui de départ, nous avons pu observer que la qualité globale à largement été affectée positivement. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.
 
 ## Assemblage : 
+### Output : 
+
+
+### Analyses : 
