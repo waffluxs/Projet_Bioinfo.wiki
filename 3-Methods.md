@@ -21,11 +21,11 @@ Un fichier fastq est composé d'une structure propre. En effet, il dispose tout 
 
 **Commande :**
 ```
-fastqc R1 
+fastqc E745.CHR.paired_dat1.fq.gz -o ../check_quality/genome/
 ```
 **Paramètres :**  
 fastqc : logiciel de qualité  
-R1.fastq : input (reads)
+E745.CHR.paired_dat1.fq.gz: input Illumina (reads)
 
 
 ### 2) MultiQC
@@ -39,11 +39,11 @@ multiqc .
 ```
 **Paramètres :**  
 multiqc : logiciel de qualité  
-. : tous les inputs (reads) du fichier dans lequel on est.
+. : appliquer la commande sur tous les inputs (reads) du fichier dans lequel on est (reads Illumina dans "check_quality").
 
 **Fichiers d'entrée / sortie :**  
 input : fichiers fastq  
-output : Rapport html
+output : Rapport html + un dossier multiqc_data contenant plus de détails
 
 ## Assemblage : 
 
@@ -66,7 +66,7 @@ Cette étape est similaire à la partie précédente. Le logiciel FastQC à ét�
 
 **Commande :**
 ```
-fastqc R1 
+fastqc ERR1797969.subsampled_1.fastq.gz -o ../check_quality/transcriptome/
 ```
 
 ### 2) MultiQC
@@ -80,7 +80,7 @@ multiqc .
 ```
 
 ## Nettoyage : 
-**Principe :** Si une mauvaise qualitée des reads est perçu, un nettoyage peut être réalisé avec différents logiciels afin d'augmenter leur qualité finale. En effet, ici c'est le logiciel Trimmomatic que nous avons utilisé afin d'enlever la mauvaise qualité des reads et surtout au niveau des adaptateurs. Avec une technologie de séquencage utilisant Illumina il est en effet possible que les adaptateurs insérées on put resté sur la séquence. Ainsi nous avons enlver au mieux cette partie restante.
+**Principe :** Si une mauvaise qualitée des reads est perçu, un nettoyage peut être réalisé avec différents logiciels afin d'augmenter leur qualité finale. En effet, ici c'est le logiciel Trimmomatic que nous avons utilisé afin d'enlever la mauvaise qualité des reads et surtout au niveau des adaptateurs. Avec une technologie de séquencage utilisant Illumina il est en effet possible que les adaptateurs insérées on put resté sur la séquence générant donc une mauvaise qualité des reads. Ainsi, nous avons utiliser ce logiciel pour corriger ce problème.
 
 **Logiciel :** Trimmomatic
 
@@ -89,13 +89,13 @@ multiqc .
 java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsampled_1.fastq.gz ../../rawdata/transcriptome/ERR1797969.subsampled_2.fastq.gz output69_R1.fastq output69_R1_s.fastq output69_R2.fatsq output69_R2_s.fastq ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
 **Paramètres :**  
-ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 : pour enlever les adaptateurs  
-SLIDINGWINDOW:4:15 : pour enlever les bases with average quality below a threshold within a sliding window
-MINLEN:36 : Discards reads shorter than the specified length.
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 : pour enlever la séquence adaptatrices
+SLIDINGWINDOW:4:15 : pour enlever les bases avec une qualité moyenne en dessous d'un certain seuil
+MINLEN:36 : Retirer les reads plus courts que cette taille
 
 **Fichiers d'entrée / sortie :**  
-input : fichiers fastq  
-output : fichiers fastq trimmed 
+input : fichiers fastq (reads)  
+output : fichiers fastq paired + fichiers fastq unpaired
 
 
 ## Contrôle qualité : 
