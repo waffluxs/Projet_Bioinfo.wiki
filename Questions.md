@@ -36,7 +36,7 @@ Soit environ XX % des reads éliminés.
 L’élimination des reads de mauvaise qualité permet d'améliorer la fiabilité des résultats. En effet, cela permettra un meilleur alignement des reads sur le génome, une diminutions des erreurs, une quantification plus précise de l’expression génique et des résultats plus fiables.
 
 **3) How is the quality of your data after trimming?**  
-
+**Pour le transcriptome :** Nous avons utilisé un nettoyage des séquences avec l'adaptateur TruSeq3-PE et la qualité a de-nouveau été vérifiée avec les logiciels FastQC et MultiQC comme précédemment. En comparant ce rapport avec celui de départ, nous avons pu observer que la qualité globale à largement été affectée positivement. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.
 
 **4) What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  
 LEADING:n : permet de supprimer les bases au début du read tant que leur qualité est inférieure à n  
