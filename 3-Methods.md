@@ -71,20 +71,16 @@ output : dossier contenant un fichier fasta des contigs et un fichier fasta des 
 
 ## Contrôle qualité :  
 ### 1) Quast : 
-**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads ensembles pour voir si cet assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage. En effet, Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
+**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads ensembles pour voir si cet assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage pour évaluer sa qualité. En effet, Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
 
 **Logiciel :** Quast
 
 **Commande :**
 ```
 python3 ../software/quast-5.3.0/quast.py ../alignment/genome/alignment_illumina_CHR/contigs.fasta \
-    ../alignement/genome/Pl*/contigs.fasta \
-    -r raw_data/genome/E745.fasta \
-    -o check_quality/quast_report
-```
-
-```
-python3 ../../../../sequencage/projet_3/quast-5.3.0/quast.py ../../../3_alignement/génome_alignement/alignemennt_readCHR_spades.fasta/contigs.fasta  ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL1.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL2.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL3.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL4.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL5.fasta ../../../3_alignement/génome_alignement/PL/CONTIGS/contigsPL6.fasta -r ../../../1_rawdata/genome/E745.fasta -o quast_report
+    ../alignement/genome/XXX \
+    -r raw_data/genome/XXX \
+    -o check_quality/quast_report_CHR_illumina
 ```
 
 **Parameters :**  
@@ -95,6 +91,27 @@ contigs.fasta : fichiers contenant l'assemblement des reads
 **Fichiers d'entrée / sortie :**   
 input : fichiers FASTA (contigs)  
 output : rapport HTML 
+
+## Assemblage : 
+Après ce premier controle qualité de l'assemblage des reads d'Illumina, nous avons essayé de réaliser comme dans l'article un assemblage hybride entre les reads produits par Illumina et par Nanopore car l'assemblage de PacBio demande un système informatique puissant.
+Nous avons donc réalisé cet assemblage hybride avec cette commande : 
+
+```
+spades.py -1 E745.CHR.paired_dat1.fq.gz -2 E745.CHR.paired_dat2.fq.gz \
+        --nanopore ../raw_data/genome/Nanopore.reads/E745.Pl${i}.fastq.gz/E745.Pl${i}.fastq.gz \ -o ../../alignment/genome/genome_illumina_hybrid_CHR.spades \ --careful \
+        -t 4
+```
+
+## Contrôle qualité : 
+### 1) Quast : 
+Nous avons donc de nouveau analysé la qualité de l'assemblage avec le logiciel Quast afin de voir si le nombre de contigs a pu diminuer en utilisant les même références.
+
+```
+python3 ../software/quast-5.3.0/quast.py ../alignment/genome/alignment_illumina_CHR/contigs.fasta \
+    ../alignement/genome/Pl*/contigs.fasta \
+    -r raw_data/genome/XXX \
+    -o check_quality/quast_report_CHR_hybrid
+```
 
 ### 2) Busco : 
 **Principe :** 
