@@ -15,13 +15,14 @@ La première étape de cette analyse est donc le séquencage du génome complet 
 **Fichiers d'entrée / sortie :**  
 **input :** fichier fastq  
 Un fichier fastq est composé d'une structure propre. En effet, il dispose tout d'abord d'une arobase "@" qui est le symbol de début. Après ce symbole, il y a le nom de la séquence donc son identifiant. Sur une seconde ligne, la séquence est ensuite présente avec toutes les bases séquencées. Puis sur une troisième ligne, il y aura un symbole "+" décrivant que la séquence est terminée et que la partie du controle qualité commence ici. Ce symbole peut etre suivit de nouveau par l'identifiant de la séquence mais cela est optionel. Enfin, sur une dernière lignes se trouvera le score de qualité de la séquence.  
+    
 **output :** Rapport html + fichier .zip qui contient les résultats détaillés
 
 **Logiciel :** FastQC
 
 **Commande :**
 ```
-fastqc E745.CHR.paired_dat1.fq.gz -o ../../../check_quality/genome/FastQC_MultiQC/
+fastqc ../../../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz -o fastqc_report_illuminaCHR
 ```
 **Paramètres :**  
 fastqc : logiciel de qualité  
@@ -55,7 +56,7 @@ Ici nous avons utilisé seulement le logiciel SPAdes car au vu des résultats ob
 
 **Commande :**
 ```
-spades.py -1 E745.CHR.paired_dat1.fq.gz -2 E745.CHR.paired_dat2.fq.gz -o ../../alignment/genome/genome_illumina.spades
+spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq.gz -o alignment_illuminaCHR
 ```
 
 **Parameters :**  
@@ -94,7 +95,7 @@ Après ce premier controle qualité de l'assemblage des reads d'Illumina, nous a
 Nous avons donc réalisé cet assemblage hybride avec cette commande : 
 
 ```
-spades.py -1 ../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat2.fq.gz --nanopore ../../../raw_data/genome/Nanopore.reads/XXX -o alignment_hybridCHR.fasta --careful -t4
+spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq.gz --nanopore ../../../raw_data/genome/Nanopore.reads/E745.Pl1.fastq -o alignment_hybridCHR.fasta --careful -t4
 ```
 
 ## Contrôle qualité : 
