@@ -128,7 +128,62 @@ present in bacterial genomes.
 input : fichier Fasta (contigs)
 output : fichier txt contenant les statistiques de qualité
 
-## Alignement : 
+
+## Mapping / Alignment : 
+**Principe :** 
+
+**Logiciel :** BWA
+
+**Commande :**
+```
+bwa index ../../alignment/genome/hybrid/alignment_hybridCHR/contigs.fasta -o index_contigs_hybridCHR
+```
+```
+bwa mem -x pacbio ../../alignment/genome/hybrid/alignment_hybridCHR/contigs.fasta ../../raw_data/genome/PacBio.reads/E754.CHR.fastq > mapping_pacbioCHR.sam
+```
+
+**Parameters :**  
+
+
+**Fichiers d'entrée / sortie :**  
+**input :**  
+**output :**  
+
+## Conversion des données : 
+**Principe :** 
+
+**Logiciel :** Samtools
+
+**Commande :**
+```
+samtools view -bS mapping_pacbioCHR.sam > mapping_pacbioCHR.bam
+```
+
+**Parameters :**  
+
+
+**Fichiers d'entrée / sortie :**  
+**input :**  
+**output :** 
+
+## Contrôle qualité : 
+**Principe :** 
+
+**Logiciel :** Samtools
+
+**Commande :**
+```
+samtools sort mapping_pacbioCHR.bam -o mapping_pacbioCHR_sorted.bam
+samtools stats mapping_pacbioCHR_sorted.bam > mapping_pacbioCHR_stats.txt
+```
+
+**Parameters :**  
+
+
+**Fichiers d'entrée / sortie :**  
+**input :**  
+**output :** 
+
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
 ## Séquencage :   
