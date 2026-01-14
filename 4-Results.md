@@ -50,8 +50,18 @@ Cependant, nous savons que plus le nombre de contigs est faible est mieux l'asse
 L'assemblage hybride a donc donner comme précédemment des dossiers contenants les contigs (et scaffolds) de chaque reads.
 (fichiers)
 
-### Analyses : 
-XXX
+## Contrôle qualité : 
+### 1) Quast : 
+#### Output : 
+Après l'assemblage hybride avec les reads produits par Illumina et Nanopore, nous avons obtenus donc comme précédemment, des fichiers html témoignant de leur qualité et donc de si le nombre de contigs à pu réduire.
+(fichiers)
+
+#### Analyses : 
+Nous pouvons voir dans ces analyses, quand effet, le nombre de contigs à pu réduire pour la plupart des parties. 
+En effet, en ce qui concerne le chromosome, le nombre de contigs est passé de 138 à 9. De plus, l'assemblage incorrect qui était présent à pu être rectifié. Pour le plasmide 1, le nombre de contigs est passé de 39 à 3, et le plasmide 2 de 8 à 1. Cependant, les plasmides 4 et 6 ont connus un ajout d'un contig comparé à la version sans l'hybridation des reads. Les autres plasmides sont resté à 1 contigs ce qui justifie leur bonne qualité d'assemblage. 
+Ainsi, cet assemblage hybride à bien permit d'augmenter la qualité. En effet, la combinaison des reads longs de Nanopore et des reads courts d'Illumina a permit de cumuler les avantages de deux technologies complémentaires pour obtenir un génome correctement assemblé. Les reads longs produits par Nanopore sont capables de traverser intégralement les régions répétitives qui fragmentent habituellement les assemblages classiques permettant de combler des gaps facilitant la fermeture complète du chromosome et des 6 plasmides. Même si les reads produits par Nanopore présentent un taux d'erreur plus élevé (notamment par des indels), l'ajout des reads d'Illumina, permet de garantir que la séquence finale est exacte afin d'identifier sans erreur les gènes et les mutations de résistance. En effet, étant donné que les reads d'Illumina sont extrement précis, ils servent d'étape de « polissage » (polishing).
+
+Afin de vérifier la bonne qualité de cet assemblage, nous avons utilisé un autre logiciel détaillant d'autres paramètres de qualité.
 
 ### 2) Busco : 
 #### Output : 
