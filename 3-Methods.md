@@ -65,7 +65,7 @@ spade.py : nom du logiciel
 -o : spécifier nom et directory de l'output  
 
 **Fichiers d'entrée / sortie :**   
-input : fichiers fastq (reads)  
+input : fichiers fastq (reads)   
 output : dossier contenant un fichier fasta des contigs et un fichier fasta des scaffolds issue de l'assemblage 
 
 
@@ -93,7 +93,7 @@ python3 ../../../../sequencage/projet_3/quast-5.3.0/quast.py ../../../3_aligneme
 contigs.fasta : fichiers contenant l'assemblement des reads
 
 **Fichiers d'entrée / sortie :**   
-input : fichiers FASTA (contigs)
+input : fichiers FASTA (contigs)  
 output : rapport HTML 
 
 ### 2) Busco : 
