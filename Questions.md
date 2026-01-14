@@ -93,6 +93,14 @@ Il n'y a pas vraiment de meilleure mesure puisqu'elles mesurent toutes un param√
 **5)Why do you think your assembly is better/worse than the public one?**  
 XXXX
 
+## Improve Assembly : 
+**1)What type of reads were used for correction (short, paired-end, long reads)?**  
+
+**2)What parameters were used in BWA, and how did they impact the results?**  
+
+**3)Use BLAST to verify whether all the plasmids have been properly assembled.**  
+
+
 
 ## Mapping : 
 
