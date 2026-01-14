@@ -44,42 +44,54 @@ TRAILING:n : permet de supprime les bases à la fin du read tant que leur qualit
 SLIDINGWINDOW:window:quality : permet d'enlever les bases avec une qualité moyenne en dessous d'un certain seuil  
 
 ## Genome Assembly : 
-**1) What’s the genome size ?**  
-
+**1) What’s the genome size ?** 
+D'après l'article, le génome de la souche E._faecium_ E745 se compose d'un chromosome de 2 765 010 nt ainsi que de 6 plasmides dont les tailles varient entre 9,3 kbp et 223,7 kbp. L'ensemble du chromosome et des plasmides compte 3 095 séquences codantes prédites.
 
 **2) Report from the paper the accession numbers of the submitted sequences.**  
-
+Le génome de cette souche est disponible dans la base de données NCBI Genbank sous les numéros d'accession CP014529 à CP014535.
 
 **3) How many contigs do you expect? How many do you obtain?**  
+L'approche initiale combinant les lectures PacBio corrigées et l'assembleur Celera a pu produire 15 contigs, incluant un contig couvrant l'intégralité du chromosome de 2,77 Mbp.
+En ce qui concerne nos résultats, nous avons obtenus un nombre de contigs variant entre 138 et 1, soit des valeurs similaires aux références testées. Cependant, après association des reads d'Illumina et de Nanopore, nous obtenons un nombre de contigs variants de XXX à XXX, améliorant ainsi énormément la qualité de l'assemblage. En effet, nous savons que plus le nombre de contigs est faible plus l'assemblage est bien.
 
+Cependant il est important de noter que cet assemblage à été réalisé avec des reads de Nanopore qui ont donnés une mauvais qualité de départ avec le logiciel FastQC. Ainsi nous ne pouvons pas être sur à 100% que l'assemblage hybride soit parfait.
 
 **4) What is the difference between a ‘contig’ and a ‘unitig’?**  
-
+Les Contig désignent des séquence continues, soit d'un ensemble de segments d'ADN se chevauchant représentent une région consensus de l'ADN original.
+Au contraire, les Unitig sont donc des contigs uniques, soit des contigs formés à partir de reads dont les chevauchements ne sont pas ambigus. Un unitig représente une séquence qui ne peut pas être étendue davantage sans rencontrer une ambiguïté (souvent causée par des répétitions dans le génome).
  
 **5) What is the difference between a ‘contig’ and a ‘scaffold’?**  
-
+Un Contig est une séquence d'ADN continue obtenue par l'assemblage de reads, sans aucune lacune (sans gap).
+Un Scaffold est une structure composée de plusieurs contigs orientés et ordonnés, séparés par des gaps de taille connue représentées par des "N" dans la séquence.
 
 **6) What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?**  
-
+Un k-mer est une sous-séquence d'ADN de longueur k. Les assembleurs tel que SPAdes décomposent les reads en k-mers pour construire des graphes d'assemblage. Le choix de ces k-mer dépend de la longueur des reads et de la complexité du génome.
+Le choix de petits k-mer permet une meilleure sensibilité pour trouver des chevauchements dans les zones de faible couverture ou avec des erreurs, mais augmente le risque de fausses jonctions dans les zones répétitives car les séquences courtes sont moins spécifiques.
+Le choix de grand k-mer permet lui une meilleure résolution des répétitions (plus spécifique), produisant donc des contigs plus longs. Cependant cela nécessite une couverture plus élevée et est plus sensible aux erreurs de séquençage.
 
 **7) Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**  
-
+En effet, certains logiciels d'assemblage permettent une étape de correction des reads. Cette étape vise à corriger les erreurs de base tel que les mésappariements, les insertions ou encore les délétions, présentes dans les reads brutes avant assemblage. 
+Dans l'article étudié, l'utilisation des reads produits par Illumina (séquencage très précis) a permit de corriger les contigs assemblés à partir des reads de PacBio ou Nanopore présentant plus d'erreurs. Cela permet donc d'augmenter la précision finale de la séquence consensus et de faciliter le travail de l'assembleur.
 
 ## Assembly Evaluation : 
 **1)What do measures like N50, N90, etc. mean?**  
-
+Les paramètres tel que le N50, le N90 et les autres décrit dans les rapport de contrôle qualité, sont des statistiques mesurant la continuité d'un assemblage. En effet, le N50 correspond à la longueur du contig qui permet d'atteindre 50 % de la taille totale de l'assemblage. De la même façon, le N90 est la longueur du contig qui permet d'atteindre 90 % de la taille totale.
  
 **2)How can they help you evaluate the quality of your assembly?**  
-
+Ces statistiques permettent en effet de décrire la qualité de l'assemblage. Prenons l'exemple du paramètre N50.
+Un N50 élevé signifie que l'assemblage à bien été fait avec de longs contigs, facilitant par la suite l'annotation des gènes et la formation du génome. Et un N50 faible signifie donc que l'assemblage est très fragmenté ce qui peut être le cas lorsque il y a des zones répétitives difficiles à lire ou la présence d'une faible profondeur de séquençage.
+Ainsi, ces mesures détermine bien la continuité de l'assmeblages des reads.
 
 **3)Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**  
-
+Il n'y a pas vraiment de meilleure mesure puisqu'elles mesurent toutes un paramètre différent. Cependant, la qualité d'un assemblage est basé sur quelques paramètres principaux : la taille du génome, le nombre de contigs et de gènes, le N50 et le L50.
 
 **4)How does your assembly compare with the reference assembly? What can have caused the differences?**  
+**Pour le génome :** En ce qui concerne l'assemblage du génome, nous avons eu le même nombre de contigs que les références. Cela témoigne donc du bon assemblages des reads produits par Illumina.
 
+**Pour le transcriptome :** XXX
 
 **5)Why do you think your assembly is better/worse than the public one?**  
-
+XXXX
 
 
 ## Mapping : 
