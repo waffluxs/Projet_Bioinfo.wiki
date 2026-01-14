@@ -95,7 +95,7 @@ Après ce premier controle qualité de l'assemblage des reads d'Illumina, nous a
 Nous avons donc réalisé cet assemblage hybride avec cette commande : 
 
 ```
-spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq.gz --nanopore ../../../raw_data/genome/Nanopore.reads/E745.Pl1.fastq -o alignment_hybridCHR.fasta --careful -t4
+spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq.gz --nanopore ../../../raw_data/genome/Nanopore.reads/E745.Pl1.fastq -o alignment_hybridCHR.fasta --careful -t 4
 ```
 
 ## Contrôle qualité : 
