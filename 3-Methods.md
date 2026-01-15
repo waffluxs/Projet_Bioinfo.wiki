@@ -27,6 +27,7 @@ fastqc ../../../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz 
 **Paramètres :**  
 fastqc : logiciel de qualité  
 E745.CHR.paired_dat1.fq.gz: input Illumina (reads)
+-o : nom du fichier de sortie
 
 
 ### 2) MultiQC
@@ -40,11 +41,11 @@ multiqc .
 ```
 **Paramètres :**  
 multiqc : logiciel de qualité  
-. : appliquer la commande sur tous les inputs (reads) du fichier dans lequel on est (reads Illumina dans "check_quality").
+. : appliquer la commande sur tous les inputs (reads) du dossier dans lequel on est (reads Illumina dans "check_quality").
 
 **Fichiers d'entrée / sortie :**  
 input : fichiers fastq  
-output : Rapport html + un dossier multiqc_data contenant plus de détails
+output : Rapport html + un dossier multiqc_data contenant plus de détails sur la qualité
 
 
 ## Assemblage :  
@@ -61,8 +62,8 @@ spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz 
 
 **Parameters :**  
 spade.py : nom du logiciel  
--1 E745.CHR.paired_dat1.fq.gz : input read forward  
--2 E745.CHR.paired_dat2.fq.gz : input read reverse  
+-1 : input read forward  
+-2 : input read reverse  
 -o : spécifier nom et directory de l'output  
 
 **Fichiers d'entrée / sortie :**   
