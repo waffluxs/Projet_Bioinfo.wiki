@@ -251,14 +251,53 @@ Cette étape est similaire à la partie précédente. Le logiciel MultiQC à ét
 multiqc . 
 ```
 
-## Assemblage : 
-Cette étape à été faites comme dans la partie précédentes.
+## Mapping / Alignement : 
+**Principe :** Après 
 
-**Logiciel :** SPAdes
+
+**Logiciel :** FastQC
 
 **Commande :**
 ```
-spades.py -1 output69_R1.fastq -2 output69_R2.fastq.fastq -o ../../alignment/transcriptome/transcri.spades
+bwa index genome_hybride_complet.fasta
+bwa mem genome_hybride_complet.fasta ../../nettoyage/transcriptome/ERR1797969_1_clean.fastq ../../nettoyage/transcriptome/ERR1797969_2_clean.fastq > ERR1797969.sam
 ```
 
-## Contrôle qualité
+**Paramètres :**
+
+
+**Fichiers d'entrée / sortie :** 
+
+
+## Conversion des données :  
+**Principe :**
+
+
+**Logiciel :** Samtools
+
+**Commande :**
+```
+
+```
+
+**Paramètres :**
+
+
+**Fichiers d'entrée / sortie :** 
+
+
+## Contrôle qualité : 
+**Principe :**
+
+
+**Logiciel :** Samtools
+
+**Commande :**
+```
+
+```
+
+**Paramètres :**
+
+
+**Fichiers d'entrée / sortie :** 
