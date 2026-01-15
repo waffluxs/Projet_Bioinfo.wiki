@@ -44,14 +44,14 @@ TRAILING:n : permet de supprime les bases à la fin du read tant que leur qualit
 SLIDINGWINDOW:window:quality : permet d'enlever les bases avec une qualité moyenne en dessous d'un certain seuil  
 
 ## Genome Assembly : 
-**1) What’s the genome size ?** 
+**1) What’s the genome size ?**  
 D'après l'article, le génome de la souche E._faecium_ E745 se compose d'un chromosome de 2 765 010 nt ainsi que de 6 plasmides dont les tailles varient entre 9,3 kbp et 223,7 kbp. L'ensemble du chromosome et des plasmides compte 3 095 séquences codantes prédites.
 
 **2) Report from the paper the accession numbers of the submitted sequences.**  
 Le génome de cette souche est disponible dans la base de données NCBI Genbank sous les numéros d'accession CP014529 à CP014535.
 
 **3) How many contigs do you expect? How many do you obtain?**  
-L'approche initiale combinant les lectures PacBio corrigées et l'assembleur Celera a pu produire 15 contigs, incluant un contig couvrant l'intégralité du chromosome de 2,77 Mbp.
+L'approche initiale combinant les lectures PacBio corrigées et l'assembleur Celera a pu produire 15 contigs, incluant un contig couvrant l'intégralité du chromosome de 2,77 Mbp.  
 En ce qui concerne nos résultats, nous avons obtenus un nombre de contigs variant entre 138 et 1, soit des valeurs similaires aux références testées. Cependant, après association des reads d'Illumina et de Nanopore, nous obtenons un nombre de contigs variants de XXX à XXX, améliorant ainsi énormément la qualité de l'assemblage. En effet, nous savons que plus le nombre de contigs est faible plus l'assemblage est bien.
 
 Cependant il est important de noter que cet assemblage à été réalisé avec des reads de Nanopore qui ont donnés une mauvais qualité de départ avec le logiciel FastQC. Ainsi nous ne pouvons pas être sur à 100% que l'assemblage hybride soit parfait.
@@ -88,7 +88,7 @@ Il n'y a pas vraiment de meilleure mesure puisqu'elles mesurent toutes un param�
 **4)How does your assembly compare with the reference assembly? What can have caused the differences?**  
 **Pour le génome :** En ce qui concerne l'assemblage du génome, nous avons eu le même nombre de contigs que les références. Cela témoigne donc du bon assemblages des reads produits par Illumina.
 
-**Pour le transcriptome :** XXX
+**Pour le transcriptome :** Lors de l'assemblage du transcriptome, nous avons obtenus un nombre de contigs variant de 593 à 666 bp.
 
 **5)Why do you think your assembly is better/worse than the public one?**  
 XXXX
