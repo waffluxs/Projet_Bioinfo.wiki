@@ -26,7 +26,7 @@ fastqc ../../../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz 
 ```
 **Paramètres :**  
 fastqc : logiciel de qualité  
-E745.CHR.paired_dat1.fq.gz: input Illumina (reads)
+E745.CHR.paired_dat1.fq.gz: input Illumina (reads)  
 -o : nom du fichier de sortie
 
 
@@ -49,7 +49,7 @@ output : Rapport html + un dossier multiqc_data contenant plus de détails sur l
 
 
 ## Assemblage :  
-**Principe :** L'étape de l'assemblage constitue une étape importante de l'analyse. En effet, les échantillons étant séquencé en paired-end, soit le début et la fin de chaque séquence, il faut les reconstituers afin de former le génome. Des logiciels tel que SPAdes ou Canu permettent en effet selon la tailles des reads de les assembler afin de former de plus longues séquences : les contigs. 
+**Principe :** L'étape de l'assemblage constitue une étape importante de l'analyse. En effet, les échantillons étant séquencés en paired-end, soit le début et la fin de chaque séquence, il faut les reconstituers afin de former le génome. Des logiciels tel que SPAdes ou Canu permettent selon la tailles des reads de les assembler afin de former de plus longues séquences : les contigs. Les Contig sont des séquences continues, soit un ensemble de segments d'ADN se chevauchant représentent une région consensus de l'ADN original. Ils permettent donc de reconstituer des portions continues du génome à partir des reads de séquençage.
 Avec des données en paired-end, le logiciel va donc pouvoir savoir que deux reads R1 et R2 proviennent du même fragment d’ADN et quelle est la distance qui les sépare afin de relier les contigs entre eux et résoudre les zones répétées.  
 Ici nous avons utilisé seulement le logiciel SPAdes car au vu des résultats obtenus au contrôle qualité pour les séquencages avec PacBio et Nanopore, nous avions que les reads d'Illumina de bonne qualité qui sont donc des reads courts.
 
