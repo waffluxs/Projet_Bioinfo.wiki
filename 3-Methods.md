@@ -101,7 +101,7 @@ spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz 
 
 ## Contrôle qualité : 
 ### 1) Quast : 
-Nous avons donc de nouveau analysé la qualité de l'assemblage avec le logiciel Quast afin de voir si le nombre de contigs a pu diminuer en utilisant les même références que précédement.
+Nous avons donc de nouveau analysé la qualité de l'assemblage avec le logiciel Quast afin de voir si le nombre de contigs a pu diminuer en utilisant les même références que précédement. Pour cela nous avons réuni les contigs produits ensemble est crée un nouveau fichier. Puis nous avons analyser sa qualité en prenant comme référence le fichier E745.fasta.
 
 ```
 python3 ../../../../software/quast-5.3.0/quast.py ../../../../assemble/genome/hybrid/alignment_hybridCHR/contigs.fasta -r ../../../../raw_data/genome/E745.CP014529.1.CHR -o quast_report_hybrid_CHR
@@ -131,17 +131,20 @@ output : fichier txt contenant les statistiques de qualité
 
 
 ## Mapping / Alignment : 
-**Principe :** 
+**Principe :** Afin de vérifier la solidité de l'assemblage, de détecter de possibles erreurs, et de valider les plasmides, un mapping de notre genome hybridé à été réalisé sur les reads d'Illumina ainsi que sur la référence E745.fasta avec le logiciel BWA
 
 **Logiciel :** BWA
 
+### 1) Mapping sur les reads Illumina : 
+
 **Commande :**
 ```
-bwa index ../../alignment/genome/hybrid/alignment_hybridCHR/contigs.fasta -o index_contigs_hybridCHR
+bwa index bwa index genome_hybride_complet.fasta
 ```
 ```
-bwa mem -x pacbio ../../alignment/genome/hybrid/alignment_hybridCHR/contigs.fasta ../../raw_data/genome/PacBio.reads/E754.CHR.fastq > mapping_pacbioCHR.sam
+bwa mem ../../alignment/genome/hybrid/genome_hybride_complet.fasta ../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq ../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq > mapping_illuminaCHR.sam
 ```
+
 
 **Parameters :**  
 
@@ -157,7 +160,10 @@ bwa mem -x pacbio ../../alignment/genome/hybrid/alignment_hybridCHR/contigs.fast
 
 **Commande :**
 ```
-samtools view -bS mapping_pacbioCHR.sam > mapping_pacbioCHR.bam
+samtools view -bS mapping_illuminaCHR.sam > mapping_illuminaCHR.bam
+```
+```
+samtools merge mapping_total_illumina.bam mapping_illuminaCHR.bam mapping_illuminaP1.bam mapping_illuminaP2.bam mapping_illuminaP3.bam mapping_illuminaP4.bam mapping_illuminaP5.bam mapping_illuminaP6.bam
 ```
 
 **Parameters :**  
