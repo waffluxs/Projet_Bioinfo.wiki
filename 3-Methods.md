@@ -22,12 +22,11 @@ Un fichier fastq est composé d'une structure propre. En effet, il dispose tout 
 
 **Commande :**
 ```
-fastqc ../../../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz -o fastqc_report_illuminaCHR
+fastqc ../../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz .
 ```
 **Paramètres :**  
 fastqc : logiciel de qualité  
 E745.CHR.paired_dat1.fq.gz: input Illumina (reads)  
--o : nom du fichier de sortie
 
 
 ### 2) MultiQC
@@ -49,7 +48,7 @@ output : Rapport html + un dossier multiqc_data contenant plus de détails sur l
 
 
 ## Assemblage :  
-**Principe :** L'étape de l'assemblage constitue une étape importante de l'analyse. En effet, les échantillons étant séquencés en paired-end, soit le début et la fin de chaque séquence, il faut les reconstituers afin de former le génome. Des logiciels tel que SPAdes ou Canu permettent selon la tailles des reads de les assembler afin de former de plus longues séquences : les contigs. Les Contig sont des séquences continues, soit un ensemble de segments d'ADN se chevauchant représentent une région consensus de l'ADN original. Ils permettent donc de reconstituer des portions continues du génome à partir des reads de séquençage.
+**Principe :** L'étape de l'assemblage constitue une étape importante de l'analyse. En effet, les échantillons étant séquencés en paired-end, soit le début et la fin de chaque séquence, il faut les reconstituers afin de former le génome. Des logiciels tel que SPAdes ou Canu permettent selon la tailles des reads de les assembler afin de former des séquences plus longues: les contigs. Les contig sont des séquences continues, soit un ensemble de segments d'ADN se chevauchant représentent une région consensus de l'ADN original. Ils permettent donc de reconstituer des portions continues du génome à partir des reads de séquençage.
 Avec des données en paired-end, le logiciel va donc pouvoir savoir que deux reads R1 et R2 proviennent du même fragment d’ADN et quelle est la distance qui les sépare afin de relier les contigs entre eux et résoudre les zones répétées.  
 Ici nous avons utilisé seulement le logiciel SPAdes car au vu des résultats obtenus au contrôle qualité pour les séquencages avec PacBio et Nanopore, nous avions que les reads d'Illumina de bonne qualité qui sont donc des reads courts.
 
@@ -57,7 +56,7 @@ Ici nous avons utilisé seulement le logiciel SPAdes car au vu des résultats ob
 
 **Commande :**
 ```
-spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq.gz -o alignment_illuminaCHR
+spades.py -1 ../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat2.fq.gz -o alignment_illuminaCHR
 ```
 
 **Parameters :**  
@@ -73,13 +72,13 @@ output : dossier contenant un fichier fasta des contigs et un fichier fasta des 
 
 ## Contrôle qualité :  
 ### 1) Quast : 
-**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads ensembles pour voir si cet assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage pour évaluer sa qualité. En effet, Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
+**Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads pour voir si cet assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage pour évaluer sa qualité. En effet, Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
 
 **Logiciel :** Quast
 
 **Commande :**
 ```
-python3 ../../../../software/quast-5.3.0/quast.py ../../../../assemble/genome/illumina/alignment_illuminaCHR/contigs.fasta -r ../../../../raw_data/genome/E745.CP014529.1.CHR -o quast_report_illumina_CHR
+python3 ../../../../software/quast-5.3.0/quast.py ../../../../alignment/illumina/alignment_illuminaCHR/contigs.fasta -r ../../../../raw_data/genome/E745.CP014529.1.CHR -o quast_report_illumina_CHR
 ```
 
 **Parameters :**  
@@ -92,8 +91,7 @@ input : fichiers FASTA (contigs)
 output : rapport HTML 
 
 ## Assemblage : 
-Après ce premier controle qualité de l'assemblage des reads d'Illumina, nous avons essayé de réaliser comme dans l'article un assemblage hybride entre les reads produits par Illumina et par Nanopore. En effet, l'assemblage des reads de PacBio demande un système informatique trop puissant pour être fait.
-Nous avons donc réalisé cet assemblage hybride avec cette commande : 
+Après ce premier controle qualité de l'assemblage des reads d'Illumina, nous avons essayé de réaliser comme dans l'article un assemblage hybride entre les reads produits par Illumina et par Nanopore au vu de la qualité de l'assemblage précédent. En effet, nous avons réalisé un assemblage hybride entre ces 2 techniques de séquencages car l'assemblage des reads de PacBio demande un système informatique trop puissant pour être fait.
 
 ```
 spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz -2 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq.gz --nanopore ../../../raw_data/genome/Nanopore.reads/E745.Pl1.fastq -o alignment_hybridCHR.fasta --careful -t 4
@@ -101,20 +99,30 @@ spades.py -1 ../../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq.gz 
 
 ## Contrôle qualité : 
 ### 1) Quast : 
-Nous avons donc de nouveau analysé la qualité de l'assemblage avec le logiciel Quast afin de voir si le nombre de contigs a pu diminuer en utilisant les même références que précédement. Pour cela nous avons réuni les contigs produits ensemble est crée un nouveau fichier. Puis nous avons analyser sa qualité en prenant comme référence le fichier E745.fasta.
+Nous avons donc de nouveau analysé la qualité de l'assemblage avec le logiciel Quast afin de voir si le nombre de contigs a pu diminuer en utilisant les même références que précédement. 
+De plus, nous avons aussi réuni les contigs produits ensemble est crée un nouveau fichier. Puis nous avons analyser sa qualité en prenant comme référence le fichier associé E745.fasta.
 
 ```
-python3 ../../../../software/quast-5.3.0/quast.py ../../../../assemble/genome/hybrid/alignment_hybridCHR/contigs.fasta -r ../../../../raw_data/genome/E745.CP014529.1.CHR -o quast_report_hybrid_CHR
+python3 ../../../../software/quast-5.3.0/quast.py ../../../../alignment/hybrid/alignment_hybridCHR/contigs.fasta -r ../../../../raw_data/genome/E745.CP014529.1.CHR -o quast_report_hybrid_CHR
 ```
+
+```
+cat contigsCHR.fasta contigsP1.fasta contigsP2.fasta contigsP3.fasta contigsP4.fasta contigsP5.fasta contigsP6.fasta > genome_hybride_complet.fasta
+```
+
+```
+python3 ../../../../software/quast-5.3.0/quast.py ../../../../alignment/hybrid/genome_hybride_complet -r ../../../../raw_data/genome/E745.fasta -o quast_genomecomplet_hybrid_
+```
+
 
 ### 2) Busco : 
-**Principe :** 
+**Principe :**  Afin de vérifier correctement la qualité de l'assemblage hybride, nous avons utilisé le logiciel Busco qui permet d'évaluer la complétude d'un génome. En effet, il existe pour chaque grand groupe d’organismes, un ensemble de gènes dits « universels » qui sont présents chez presque tous les organismes du groupe, sont généralement présents en un seul exemplaire et sont indispensables aux fonctions biologiques de base du groupe qui leur appartient. Ainsi, BUSCO va chercher ces gènes dit "universels" qui doivent être présents, ici chez tous le groupe d'Enterococcus. En faisant cette recherche dans l'assemblage réalisé, il va classer les résultats en quatre catégories : les gènes complets retrouvés, les gènes présents une seule fois et plusieurs fois, les gènes incomplets et les gènes absents.
 
 **Logiciel :** Busco
 
 **Commande :**
 ```
-busco -i ../.fasta -m genome -l E745
+busco -i ../contigsCHR.fasta -m genome -l E745 -o busco_hybridCHR
 ```
 
 **Parameters :**  
@@ -122,8 +130,6 @@ busco -i ../.fasta -m genome -l E745
 -m : specifies the mode in which BUSCO will operate.
 genome : Indicates that the input is a genome assembly.
 -l : specifies the lineage dataset to be used for the analysis.
-bacteria_odb10 : This dataset contains orthologous genes expected to be
-present in bacterial genomes.
 
 **Fichiers d'entrée / sortie :**   
 input : fichier Fasta (contigs)
@@ -131,30 +137,35 @@ output : fichier txt contenant les statistiques de qualité
 
 
 ## Mapping / Alignment : 
-**Principe :** Afin de vérifier la solidité de l'assemblage, de détecter de possibles erreurs, et de valider les plasmides, un mapping de notre genome hybridé à été réalisé sur les reads d'Illumina ainsi que sur la référence E745.fasta avec le logiciel BWA
+**Principe :** Afin de vérifier la solidité de l'assemblage, de détecter de possibles erreurs, et de valider les plasmides, un mapping de notre genome hybridé à été réalisé sur les reads d'Illumina ainsi que sur la référence E745.fasta avec le logiciel BWA.   
+Cette étape consiste à tout d'abord pour des reads en paired-end, il vérifie que les deux reads d’un même fragment s’alignent à une distance et dans une orientation cohérentes, puis aligne ces reads sur une séquence de référence afin de déterminer leur position exacte dans le génome. Un score d'alignement est ensuite généré en tenant donc compte des correspondances, des mismatches, des insertions et des délétions. Les reads sont ensuite placés à la position la plus probable dans le génome. Cela permet ainsi de replacer chaque read à sa position d’origine sur le génome de référence afin de savoir quels gènes sont couverts et exprimés.  
 
 **Logiciel :** BWA
+
+```
+bwa index bwa index genome_hybride_complet.fasta
+```
 
 ### 1) Mapping sur les reads Illumina : 
 
 **Commande :**
-```
-bwa index bwa index genome_hybride_complet.fasta
-```
-```
-bwa mem ../../alignment/genome/hybrid/genome_hybride_complet.fasta ../../raw_data/genome/illumina.reads/E745.CHR.paired_dat1.fq ../../raw_data/genome/illumina.reads/E745.CHR.paired_dat2.fq > mapping_illuminaCHR.sam
-```
 
+```
+bwa mem ../../alignment/hybrid/genome_hybride_complet.fasta ../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq ../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat2.fq > mapping_illuminaCHR.sam
+```
 
 **Parameters :**  
-
+bwa mem : logiciel et algorithme utilisé
+genome_hybride_complet.fasta : génome de référence en fichier fasta
+E745.CHR.paired_dat1.fq / E745.CHR.paired_dat2.fq : fichier fastq (reads Illumina)
+mapping_illuminaCHR.sam : output en fichier .sam
 
 **Fichiers d'entrée / sortie :**  
-**input :**  
-**output :**  
+**input :**  fichiers fastq (reads) et une référence en fichier fasta
+**output :**  fichier .sam 
 
 ## Conversion des données : 
-**Principe :** 
+**Principe :** Les fichiers .sam ont besoin d'être en effet convertis en fichier bam car ce sont des fichiers texte qui sont donc très volumineux et peu pratiques à manipuler pour des analyses comme celle ci. Un fichier .bam est une version binaire compressée du fichier .sam convertit. Il contient exactement les mêmes informations, mais sous une forme plus efficace pour l'analyse informatique. En effet, ils permettent un traitement des informations plus rapide, un gain de place et peuvent être indexé permettant d’accéder directement à une région précise du génome, de visualiser les alignements rapidement et d’améliorer la performance des analyses.
 
 **Logiciel :** Samtools
 
@@ -162,34 +173,41 @@ bwa mem ../../alignment/genome/hybrid/genome_hybride_complet.fasta ../../raw_dat
 ```
 samtools view -bS mapping_illuminaCHR.sam > mapping_illuminaCHR.bam
 ```
+
+A la suite de la création des fichiers .bam de chaque séquences, nous avons fusioné ces fichiers afin d'en obtenir qu'un.
+
 ```
 samtools merge mapping_total_illumina.bam mapping_illuminaCHR.bam mapping_illuminaP1.bam mapping_illuminaP2.bam mapping_illuminaP3.bam mapping_illuminaP4.bam mapping_illuminaP5.bam mapping_illuminaP6.bam
 ```
 
 **Parameters :**  
+samtools view / samtools merge : logiciel et algorithme utilisés
+-S: pour spécifier que l'input est un fichier .bam
+-b: pour spécifier que l'output doit être dans un format .bam
 
 
 **Fichiers d'entrée / sortie :**  
-**input :**  
-**output :** 
+**input :**  fichiers .sam
+**output :** fichiers .bam
 
 ## Contrôle qualité : 
-**Principe :** 
+**Principe :** Pour analyser les fichiers binaires, nous avons de nouveau utilisé le logiciel Samtool qui le permet en créant un fichier texte contenant les statistiques en résultats.
 
 **Logiciel :** Samtools
 
-**Commande :**
+**Commandes :**
 ```
-samtools sort mapping_pacbioCHR.bam -o mapping_pacbioCHR_sorted.bam
-samtools stats mapping_pacbioCHR_sorted.bam > mapping_pacbioCHR_stats.txt
+samtools sort mapping_total_illumina.bam -o mapping_total_illumina_sorted.bam
+samtools stats mapping_total_illumina_sorted.bam > mmapping_total_illumina_stats.txt
 ```
 
 **Parameters :**  
-
+samtools sort: logiciel et algorithme
+-o : fichier .bam d'output où les reads sont arrangés selon leur position sur le génome de référence
 
 **Fichiers d'entrée / sortie :**  
-**input :**  
-**output :** 
+**input :**  fichier .bam
+**output :** fichier .txt (texte)
 
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
@@ -204,7 +222,7 @@ Cette étape est similaire à la partie précédente. Le logiciel FastQC à ét�
 
 **Commande :**
 ```
-fastqc ERR1797969.subsampled_1.fastq.gz -o ../check_quality/transcriptome/
+fastqc ../../../../raw_data/transcriptome/ERR1797969.subsampled_1.fastq.gz 
 ```
 
 ### 2) MultiQC
@@ -224,10 +242,11 @@ multiqc .
 
 **Commande :**
 ```
-java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsampled_1.fastq.gz ../../rawdata/transcriptome/ERR1797969.subsampled_2.fastq.gz output69_R1.fastq output69_R1_s.fastq output69_R2.fatsq output69_R2_s.fastq ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsampled_1.fastq.gz ../../rawdata/transcriptome/ERR1797969.subsampled_2.fastq.gz output69_forward_paired.fastq output69_forward_unpaired.fastq output69_reverse_paired.fatsq output69_reverse_unpaired.fastq ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
+
 **Paramètres :**  
-ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 : pour enlever la séquence adaptatrices  
+ILLUMINACLIP:adapters.fa:2:30:10 : pour enlever la séquence adaptatrices  
 SLIDINGWINDOW:4:15 : pour enlever les bases avec une qualité moyenne en dessous d'un certain seuil  
 MINLEN:36 : Retirer les reads plus courts que cette taille  
 
@@ -244,7 +263,7 @@ Cette étape est similaire à la partie précédente. Le logiciel FastQC à ét�
 
 **Commande :**
 ```
-fastqc output69_R1.fastq output69_R2.fatsq -o ../
+fastqc ../../../../nettoyage/transcriptome/trimmo_NexteraPE-PE/output69_forward_paired.fastq
 ```
 
 ### 2) MultiQC
@@ -257,53 +276,44 @@ Cette étape est similaire à la partie précédente. Le logiciel MultiQC à ét
 multiqc . 
 ```
 
+## Nettoyage : 
+Au vu de la qualité des reads obtenus, nous avons décidé de changer les adaptateurs et d'en prendre d'autres. Nous avons donc testé un nettoyyage avec 4 autres adaptateurs : 
+- NexteraPE-PE
+- TruSeq2-PE
+- TruSeq3-PE
+- TruSeq3-PE-2
+
+```
+java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsampled_1.fastq.gz ../../rawdata/transcriptome/ERR1797969.subsampled_2.fastq.gz output69_forward_paired.fastq output69_forward_unpaired.fastq output69_reverse_paired.fatsq output69_reverse_unpaired.fastq ILLUMINACLIP:NexteraPE-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+```
+
+## Contrôle qualité : 
+La qualité à de nouveau été vérifié avec les logiciels FastQC et MultiQC comme précédemment.
+
+
 ## Mapping / Alignement : 
-**Principe :** Après 
+**Principe :** Après un nettoyage efficace des reads, nous avons enfin pu faire le mapping de ces reads sur le génome complet que nous avons assemblé dans la premiere partie. Ce mapping c'est réalisé de la même facon que le mapping dans la partie 1.
 
-
-**Logiciel :** FastQC
+**Logiciel :** BWA
 
 **Commande :**
 ```
 bwa index genome_hybride_complet.fasta
-bwa mem genome_hybride_complet.fasta ../../nettoyage/transcriptome/ERR1797969_1_clean.fastq ../../nettoyage/transcriptome/ERR1797969_2_clean.fastq > ERR1797969.sam
+bwa mem genome_hybride_complet.fasta ../../nettoyage/transcriptome/trimmo_TruSeq3-PE/paired/output69_forward_paired.fastq ../../nettoyage/transcriptome/trimmo_TruSeq3-PE/paired/output69_reverse_paired.fastq  > ERR1797969.sam
 ```
-
-**Paramètres :**
-
-
-**Fichiers d'entrée / sortie :** 
-
 
 ## Conversion des données :  
-**Principe :**
-
-
-**Logiciel :** Samtools
+La conversion des données s'est faites de la même facon que dans la partie 1.
 
 **Commande :**
 ```
-
+samtools view -bS ERR1797969.sam > ERR1797969.bam
 ```
-
-**Paramètres :**
-
-
-**Fichiers d'entrée / sortie :** 
-
 
 ## Contrôle qualité : 
-**Principe :**
-
-
-**Logiciel :** Samtools
-
+Le contrôle qualité s'est fait de la même facon que dans la partie 1.
 **Commande :**
 ```
-
+samtools sort ERR1797969.bam -o ERR1797969_sorted.bam
+samtools stats ERR1797969_sorted.bam > ERR1797969_stats.txt
 ```
-
-**Paramètres :**
-
-
-**Fichiers d'entrée / sortie :** 
