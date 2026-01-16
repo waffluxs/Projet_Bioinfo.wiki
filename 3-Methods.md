@@ -117,12 +117,14 @@ python3 ../../../../software/quast-5.3.0/quast.py ../../../../alignment/hybrid/g
 
 ### 2) Busco : 
 **Principe :**  Afin de vérifier correctement la qualité de l'assemblage hybride, nous avons utilisé le logiciel Busco qui permet d'évaluer la complétude d'un génome. En effet, il existe pour chaque grand groupe d’organismes, un ensemble de gènes dits « universels » qui sont présents chez presque tous les organismes du groupe, sont généralement présents en un seul exemplaire et sont indispensables aux fonctions biologiques de base du groupe qui leur appartient. Ainsi, BUSCO va chercher ces gènes dit "universels" qui doivent être présents, ici chez tous le groupe d'Enterococcus. En faisant cette recherche dans l'assemblage réalisé, il va classer les résultats en quatre catégories : les gènes complets retrouvés, les gènes présents une seule fois et plusieurs fois, les gènes incomplets et les gènes absents.
+Exceptionellement, l'analyse Busco n'a pas été réalisé de nos soins donc la lignée prise était celle de "firmicutes_odb10" (qu'on retrouve dans le dossier software - Busco). En effet, la bactérie _Enterococcus faecium_ fait partie de la famille des Firmicutes. L'utilisation de cette base de donnée a donc permit d'évalué précisement la complétude du génome avec Busco. Cependant, si nous aurions fait cette analyse, nous aurions utilisé la base de donnée "enterococcales_odb10" qui est plus précise, puisque la bactérie _Enterococcus faecium_ fais plus précisement partie de la famille des Enterococcus dans la famille des Enterococcaceae comme on peut le voir sur le site de NCBI.  
+[Lien NCBI - Enterococcus faecium](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1352)
 
 **Logiciel :** Busco
 
 **Commande :**
 ```
-busco -i ../contigsCHR.fasta -m genome -l E745 -o busco_hybridCHR
+busco -i ../../../alignment/Hybrid/contigsCHR.fasta -m genome -l firmicutes_odb10  -o busco_hybridCHR
 ```
 
 **Parameters :**  
@@ -157,7 +159,7 @@ mapping_illuminaCHR.sam : output en fichier .sam
 **input :**  fichiers fastq (reads) et une référence en fichier fasta
 **output :**  fichier .sam 
 
-## Conversion des données : 
+## Conversion des données :  
 **Principe :** Les fichiers .sam ont besoin d'être en effet convertis en fichier bam car ce sont des fichiers texte qui sont donc très volumineux et peu pratiques à manipuler pour des analyses comme celle ci. Un fichier .bam est une version binaire compressée du fichier .sam convertit. Il contient exactement les mêmes informations, mais sous une forme plus efficace pour l'analyse informatique. En effet, ils permettent un traitement des informations plus rapide, un gain de place et peuvent être indexé permettant d’accéder directement à une région précise du génome, de visualiser les alignements rapidement et d’améliorer la performance des analyses.
 
 **Logiciel :** Samtools
@@ -239,7 +241,7 @@ java -jar trimmomatic-0.39.jar PE ../../rawdata/transcriptome/ERR1797969.subsamp
 ```
 
 **Paramètres :**  
-ILLUMINACLIP:adapters.fa:2:30:10 : pour enlever la séquence adaptatrices  
+ILLUMINACLIP:adapters.fa:2:30:10 : pour enlever la séquence adaptatrices   
 SLIDINGWINDOW:4:15 : pour enlever les bases avec une qualité moyenne en dessous d'un certain seuil  
 MINLEN:36 : Retirer les reads plus courts que cette taille  
 
