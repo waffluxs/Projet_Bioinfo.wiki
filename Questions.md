@@ -52,12 +52,12 @@ Le génome de cette souche est disponible dans la base de données NCBI Genbank 
 
 **3) How many contigs do you expect? How many do you obtain?**  
 L'approche initiale combinant les lectures PacBio corrigées et l'assembleur Celera a pu produire 15 contigs, incluant un contig couvrant l'intégralité du chromosome de 2,77 Mbp.  
-En ce qui concerne nos résultats, nous avons obtenus un nombre de contigs variant entre 138 et 1, soit des valeurs similaires aux références testées. Cependant, après association des reads d'Illumina et de Nanopore, nous obtenons un nombre de contigs variants de XXX à XXX, améliorant ainsi énormément la qualité de l'assemblage. En effet, nous savons que plus le nombre de contigs est faible plus l'assemblage est bien.
+En ce qui concerne nos résultats, nous avons obtenus un nombre de contigs variant entre 138 et 1, soit des valeurs similaires aux références testées. Cependant, après association des reads d'Illumina et de Nanopore, nous obtenons un nombre de contigs variants de 1 à 9, améliorant ainsi énormément la qualité de l'assemblage. En effet, nous savons que plus le nombre de contigs est faible plus l'assemblage est bien.
 
 Cependant il est important de noter que cet assemblage à été réalisé avec des reads de Nanopore qui ont donnés une mauvais qualité de départ avec le logiciel FastQC. Ainsi nous ne pouvons pas être sur à 100% que l'assemblage hybride soit parfait.
 
 **4) What is the difference between a ‘contig’ and a ‘unitig’?**  
-Les Contig désignent des séquence continues, soit d'un ensemble de segments d'ADN se chevauchant représentent une région consensus de l'ADN original.
+Les contig désignent des séquence continues, soit d'un ensemble de segments d'ADN se chevauchant représentent une région consensus de l'ADN original.
 Au contraire, les Unitig sont donc des contigs uniques, soit des contigs formés à partir de reads dont les chevauchements ne sont pas ambigus. Un unitig représente une séquence qui ne peut pas être étendue davantage sans rencontrer une ambiguïté (souvent causée par des répétitions dans le génome).
  
 **5) What is the difference between a ‘contig’ and a ‘scaffold’?**  
@@ -74,32 +74,34 @@ En effet, certains logiciels d'assemblage permettent une étape de correction de
 Dans l'article étudié, l'utilisation des reads produits par Illumina (séquencage très précis) a permit de corriger les contigs assemblés à partir des reads de PacBio ou Nanopore présentant plus d'erreurs. Cela permet donc d'augmenter la précision finale de la séquence consensus et de faciliter le travail de l'assembleur.
 
 ## Assembly Evaluation : 
-**1)What do measures like N50, N90, etc. mean?**  
+**1) What do measures like N50, N90, etc. mean?**  
 Les paramètres tel que le N50, le N90 et les autres décrit dans les rapport de contrôle qualité, sont des statistiques mesurant la continuité d'un assemblage. En effet, le N50 correspond à la longueur du contig qui permet d'atteindre 50 % de la taille totale de l'assemblage. De la même façon, le N90 est la longueur du contig qui permet d'atteindre 90 % de la taille totale.
  
-**2)How can they help you evaluate the quality of your assembly?**  
+**2) How can they help you evaluate the quality of your assembly?**  
 Ces statistiques permettent en effet de décrire la qualité de l'assemblage. Prenons l'exemple du paramètre N50.
-Un N50 élevé signifie que l'assemblage à bien été fait avec de longs contigs, facilitant par la suite l'annotation des gènes et la formation du génome. Et un N50 faible signifie donc que l'assemblage est très fragmenté ce qui peut être le cas lorsque il y a des zones répétitives difficiles à lire ou la présence d'une faible profondeur de séquençage.
+Un N50 élevé signifie que l'assemblage à bien été fait avec de longs contigs, facilitant par la suite l'annotation des gènes et la formation du génome. Et un N50 faible signifie donc que l'assemblage est très fragmenté ce qui peut être le cas lorsque il y a des zones répétitives difficiles à lire ou la présence d'une faible profondeur de séquençage.  
 Ainsi, ces mesures détermine bien la continuité de l'assmeblages des reads.
 
-**3)Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**  
+**3) Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**  
 Il n'y a pas vraiment de meilleure mesure puisqu'elles mesurent toutes un paramètre différent. Cependant, la qualité d'un assemblage est basé sur quelques paramètres principaux : la taille du génome, le nombre de contigs et de gènes, le N50 et le L50.
 
-**4)How does your assembly compare with the reference assembly? What can have caused the differences?**  
+**4) How does your assembly compare with the reference assembly? What can have caused the differences?**  
 **Pour le génome :** En ce qui concerne l'assemblage du génome, nous avons eu le même nombre de contigs que les références. Cela témoigne donc du bon assemblages des reads produits par Illumina.
 
-**Pour le transcriptome :** Lors de l'assemblage du transcriptome, nous avons obtenus un nombre de contigs variant de 593 à 666 bp.
-
 **5)Why do you think your assembly is better/worse than the public one?**  
-XXXX
+Notre assemblage ne semble ni pire ni meilleur car tous les reads ont tous été assemblé correctement.
 
 ## Improve Assembly : 
-**1)What type of reads were used for correction (short, paired-end, long reads)?**  
+**1) What type of reads were used for correction (short, paired-end, long reads)?**  
+Pour une étape de correction, ce sont les reads Illumina qui ont servi donc en paired-end puisqu'ils disposent d'une fiabilité presque sure avec une précision très forte permettant de corriger les petites erreurs (Indels et substitutions). En effet, les reads en paired-end offrent une meilleure spécificité pour être mapper correctement sur le génome.
 
-**2)What parameters were used in BWA, and how did they impact the results?**  
+**2) What parameters were used in BWA, and how did they impact the results?**  
 
-**3)Use BLAST to verify whether all the plasmids have been properly assembled.**  
 
+**3) Use BLAST to verify whether all the plasmids have been properly assembled.**  
+En utilisant Blastn, nous avons pu voir avec la commande ci-dessous que les pourcentages d'identités sont tous au dessus de 90% et très proche pour la pluspart de 99% témoignant de la validité des plasmides.
+
+blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ../../../raw_data/genome/E745.fasta -outfmt 6 > blast_genomecomplet_results.tsv
 
 
 ## Mapping : 
@@ -108,7 +110,8 @@ XXXX
 
 
 2) What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
-
+En effet, quelques plusieurs facteurs peuvent empêcher un bon mapping du transcriptome. Cela va dépendre de la qualité des données si il y a des erreurs de séquençage ou la présence de reads trop courts, ou encore si il y a des erreurs d'annotation. 
+En effet, il peut y avoir des différences entre prokaryotes et eukaryotes puisque en ce qui concerne les eukaryotes, le problème est l'épissage. En effet, avec un aligneur comme BWA les reads qui chevauchent deux exons ne seront pas mappés car ils seront coupés par un intron sur le génome. Par ailleurs, en ce qui concerne les prokaryotes, il n'y a pas d'introns. Ainsi, le mapping est plus simple et est linéaire. Cependant, le problème vient souvent de gènes très proches où les reads peuvent se chevaucher.
 
 3) What percentage of reads map to genes?
 
