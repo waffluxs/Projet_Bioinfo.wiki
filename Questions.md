@@ -109,7 +109,7 @@ blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ..
 **1) What percentage of your reads map back to your contigs? Why do you think that is ?**
 
 
-2) What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+**2) What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**  
 En effet, quelques plusieurs facteurs peuvent empêcher un bon mapping du transcriptome. Cela va dépendre de la qualité des données si il y a des erreurs de séquençage ou la présence de reads trop courts, ou encore si il y a des erreurs d'annotation. 
 En effet, il peut y avoir des différences entre prokaryotes et eukaryotes puisque en ce qui concerne les eukaryotes, le problème est l'épissage. En effet, avec un aligneur comme BWA les reads qui chevauchent deux exons ne seront pas mappés car ils seront coupés par un intron sur le génome. Par ailleurs, en ce qui concerne les prokaryotes, il n'y a pas d'introns. Ainsi, le mapping est plus simple et est linéaire. Cependant, le problème vient souvent de gènes très proches où les reads peuvent se chevaucher.
 
