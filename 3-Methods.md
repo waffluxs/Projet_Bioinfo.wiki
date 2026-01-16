@@ -201,7 +201,7 @@ samtools view / samtools merge : logiciel et algorithme utilisés
 **Commandes :**
 ```
 samtools sort mapping_total_illumina.bam -o mapping_total_illumina_sorted.bam
-samtools stats mapping_total_illumina_sorted.bam > mmapping_total_illumina_stats.txt
+samtools stats ../../../mapping/genome/mapping_total_illumina_sorted.bam > mapping_total_illumina_stats.txt
 ```
 
 **Parameters :**  
