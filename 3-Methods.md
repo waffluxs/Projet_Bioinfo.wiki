@@ -296,7 +296,7 @@ La qualité à de nouveau été vérifié avec les logiciels FastQC et MultiQC c
 
 **Logiciel :** BWA
 
-**Commande :**
+**Commande :**  
 ```
 bwa index genome_hybride_complet.fasta
 bwa mem genome_hybride_complet.fasta ../../nettoyage/transcriptome/trimmo_TruSeq3-PE/paired/output69_forward_paired.fastq ../../nettoyage/transcriptome/trimmo_TruSeq3-PE/paired/output69_reverse_paired.fastq  > ERR1797969.sam
@@ -305,14 +305,15 @@ bwa mem genome_hybride_complet.fasta ../../nettoyage/transcriptome/trimmo_TruSeq
 ## Conversion des données :  
 La conversion des données s'est faites de la même facon que dans la partie 1.
 
-**Commande :**
+**Commande :**  
 ```
 samtools view -bS ERR1797969.sam > ERR1797969.bam
 ```
 
 ## Contrôle qualité : 
-Le contrôle qualité s'est fait de la même facon que dans la partie 1.
-**Commande :**
+Le contrôle qualité s'est fait de la même facon que dans la partie 1.  
+
+**Commande :**  
 ```
 samtools sort ERR1797969.bam -o ERR1797969_sorted.bam
 samtools stats ERR1797969_sorted.bam > ERR1797969_stats.txt
