@@ -82,9 +82,9 @@ python3 ../../../../software/quast-5.3.0/quast.py ../../../../alignment/illumina
 ```
 
 **Parameters :**  
--o : output directory
--r : reference genome parameter
-contigs.fasta : fichiers contenant l'assemblement des reads
+-o : output directory  
+-r : reference genome parameter  
+contigs.fasta : fichiers contenant l'assemblement des reads  
 
 **Fichiers d'entrée / sortie :**   
 input : fichiers FASTA (contigs)  
@@ -128,14 +128,14 @@ busco -i ../../../alignment/Hybrid/contigsCHR.fasta -m genome -l firmicutes_odb1
 ```
 
 **Parameters :**  
--i : input fichier fasta (contigs)
--m : specifies the mode in which BUSCO will operate.
-genome : Indicates that the input is a genome assembly.
--l : specifies the lineage dataset to be used for the analysis.
+-i : input fichier fasta (contigs)  
+-m : specifies the mode in which BUSCO will operate  
+genome : Indicates that the input is a genome assembly  
+-l : specifies the lineage dataset to be used for the analysis  
 
 **Fichiers d'entrée / sortie :**   
-input : fichier Fasta (contigs)
-output : fichier txt contenant les statistiques de qualité
+**input :** fichier Fasta (contigs)  
+**output :** fichier txt contenant les statistiques de qualité  
 
 
 ## Mapping / Alignment : 
@@ -150,14 +150,14 @@ bwa mem ../../alignment/hybrid/genome_hybride_complet.fasta ../../raw_data/genom
 ```
 
 **Parameters :**  
-bwa mem : logiciel et algorithme utilisé
-genome_hybride_complet.fasta : génome de référence en fichier fasta
-E745.CHR.paired_dat1.fq / E745.CHR.paired_dat2.fq : fichier fastq (reads Illumina)
-mapping_illuminaCHR.sam : output en fichier .sam
+bwa mem : logiciel et algorithme utilisé  
+genome_hybride_complet.fasta : génome de référence en fichier fasta  
+E745.CHR.paired_dat1.fq / E745.CHR.paired_dat2.fq : fichier fastq (reads Illumina)  
+mapping_illuminaCHR.sam : output en fichier .sam  
 
 **Fichiers d'entrée / sortie :**  
-**input :**  fichiers fastq (reads) et une référence en fichier fasta
-**output :**  fichier .sam 
+**input :**  fichiers fastq (reads) et une référence en fichier fasta  
+**output :**  fichier .sam   
 
 ## Conversion des données :  
 **Principe :** Les fichiers .sam ont besoin d'être en effet convertis en fichier bam car ce sont des fichiers texte qui sont donc très volumineux et peu pratiques à manipuler pour des analyses comme celle ci. Un fichier .bam est une version binaire compressée du fichier .sam convertit. Il contient exactement les mêmes informations, mais sous une forme plus efficace pour l'analyse informatique. En effet, ils permettent un traitement des informations plus rapide, un gain de place et peuvent être indexé permettant d’accéder directement à une région précise du génome, de visualiser les alignements rapidement et d’améliorer la performance des analyses.
@@ -247,7 +247,7 @@ MINLEN:36 : Retirer les reads plus courts que cette taille
 
 **Fichiers d'entrée / sortie :**  
 input : fichiers fastq (reads)  
-output : fichiers fastq paired + fichiers fastq unpaired
+output : fichiers fastq paired + fichiers fastq unpaired  
 
 
 ## Contrôle qualité : 
