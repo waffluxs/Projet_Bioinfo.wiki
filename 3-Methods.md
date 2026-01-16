@@ -137,20 +137,13 @@ output : fichier txt contenant les statistiques de qualité
 
 
 ## Mapping / Alignment : 
-**Principe :** Afin de vérifier la solidité de l'assemblage, de détecter de possibles erreurs, et de valider les plasmides, un mapping de notre genome hybridé à été réalisé sur les reads d'Illumina ainsi que sur la référence E745.fasta avec le logiciel BWA.   
-Cette étape consiste à tout d'abord pour des reads en paired-end, il vérifie que les deux reads d’un même fragment s’alignent à une distance et dans une orientation cohérentes, puis aligne ces reads sur une séquence de référence afin de déterminer leur position exacte dans le génome. Un score d'alignement est ensuite généré en tenant donc compte des correspondances, des mismatches, des insertions et des délétions. Les reads sont ensuite placés à la position la plus probable dans le génome. Cela permet ainsi de replacer chaque read à sa position d’origine sur le génome de référence afin de savoir quels gènes sont couverts et exprimés.  
+**Principe :** Afin de vérifier la solidité de l'assemblage, de détecter de possibles erreurs, et de valider les plasmides, un mapping de notre genome hybridé à été réalisé sur les reads d'Illumina avec le logiciel BWA.   
+Cette étape consiste à tout d'abord pour des reads en paired-end, vérifier que les deux reads d’un même fragment s’alignent à une distance et dans une orientation cohérentes, puis aligne ces reads sur une séquence de référence afin de déterminer leur position exacte dans le génome. Un score d'alignement est ensuite généré en tenant donc compte des correspondances, des mismatches, des insertions et des délétions. Les reads sont ensuite placés à la position la plus probable dans le génome. Cela permet ainsi de replacer chaque read à sa position d’origine sur le génome de référence afin de savoir quels gènes sont couverts et exprimés.
 
 **Logiciel :** BWA
 
 ```
-bwa index bwa index genome_hybride_complet.fasta
-```
-
-### 1) Mapping sur les reads Illumina : 
-
-**Commande :**
-
-```
+bwa index genome_hybride_complet.fasta
 bwa mem ../../alignment/hybrid/genome_hybride_complet.fasta ../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat1.fq ../../raw_data/genome/Illumina.reads/E745.CHR.paired_dat2.fq > mapping_illuminaCHR.sam
 ```
 
