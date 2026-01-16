@@ -179,6 +179,9 @@ A la suite de la création des fichiers .bam de chaque séquences, nous avons fu
 ```
 samtools merge mapping_total_illumina.bam mapping_illuminaCHR.bam mapping_illuminaP1.bam mapping_illuminaP2.bam mapping_illuminaP3.bam mapping_illuminaP4.bam mapping_illuminaP5.bam mapping_illuminaP6.bam
 ```
+```
+samtools merge mapping_illuminaCHR/mapping_illuminaCHR.bam mapping_illuminaP1/mapping_illuminaP1.bam mapping_illuminaP2/mapping_illuminaP2.bam mapping_illuminaP3/mapping_illuminaP3.bam mapping_illuminaP4/mapping_illuminaP4.bam mapping_illuminaP5/mapping_illuminaP5.bam mapping_illuminaP6/mapping_illuminaP6.bam
+```
 
 **Parameters :**  
 samtools view / samtools merge : logiciel et algorithme utilisés
