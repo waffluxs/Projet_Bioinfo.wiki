@@ -181,14 +181,14 @@ samtools merge mapping_total_illumina.bam mapping_illuminaCHR.bam mapping_illumi
 ```
 
 **Parameters :**  
-samtools view / samtools merge : logiciel et algorithme utilisés
--S: pour spécifier que l'input est un fichier .bam
--b: pour spécifier que l'output doit être dans un format .bam
+samtools view / samtools merge : logiciel et algorithme utilisés  
+-S: pour spécifier que l'input est un fichier .bam  
+-b: pour spécifier que l'output doit être dans un format .bam  
 
 
-**Fichiers d'entrée / sortie :**  
-**input :**  fichiers .sam
-**output :** fichiers .bam
+**Fichiers d'entrée / sortie :**    
+**input :**  fichiers .sam  
+**output :** fichiers .bam  
 
 ## Contrôle qualité : 
 **Principe :** Pour analyser les fichiers binaires, nous avons de nouveau utilisé le logiciel Samtool qui le permet en créant un fichier texte contenant les statistiques en résultats.
@@ -202,12 +202,12 @@ samtools stats ../../../mapping/genome/mapping_total_illumina_sorted.bam > mappi
 ```
 
 **Parameters :**  
-samtools sort: logiciel et algorithme
--o : fichier .bam d'output où les reads sont arrangés selon leur position sur le génome de référence
+samtools sort: logiciel et algorithme  
+-o : fichier .bam d'output où les reads sont arrangés selon leur position sur le génome de référence  
 
-**Fichiers d'entrée / sortie :**  
-**input :**  fichier .bam
-**output :** fichier .txt (texte)
+**Fichiers d'entrée / sortie :**    
+**input :**  fichier .bam  
+**output :** fichier .txt (texte)  
 
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
