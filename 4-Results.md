@@ -83,10 +83,29 @@ Afin de vérifier la bonne qualité de cet assemblage, nous avons utilisé un au
 
 ### 2) Busco : 
 #### Output : 
+Les résultats de cette analyse ont donc été réalisé par d'autres personnes qui nous ont envoyé les rapport suivants : 
+[short_summary.specific.firmicutes_odb10.busco_output_P3.txt](https://github.com/user-attachments/files/24690609/short_summary.specific.firmicutes_odb10.busco_output_P3.txt)
+[short_summary.specific.firmicutes_odb10.busco_output_P4.txt](https://github.com/user-attachments/files/24690610/short_summary.specific.firmicutes_odb10.busco_output_P4.txt)
+[short_summary.specific.firmicutes_odb10.busco_output_P5.txt](https://github.com/user-attachments/files/24690611/short_summary.specific.firmicutes_odb10.busco_output_P5.txt)
+[short_summary.specific.firmicutes_odb10.busco_output_P6.txt](https://github.com/user-attachments/files/24690612/short_summary.specific.firmicutes_odb10.busco_output_P6.txt)
+[short_summary.specific.firmicutes_odb10.busco_output.txt](https://github.com/user-attachments/files/24690613/short_summary.specific.firmicutes_odb10.busco_output.txt)
+[short_summary.specific.firmicutes_odb10.busco_output_P1.txt](https://github.com/user-attachments/files/24690614/short_summary.specific.firmicutes_odb10.busco_output_P1.txt)
+[short_summary.specific.firmicutes_odb10.busco_output_P2.txt](https://github.com/user-attachments/files/24690615/short_summary.specific.firmicutes_odb10.busco_output_P2.txt)
 
+Le logiciel Busco, permet de donner des informations sur la qualité de l'assemblage. En effet il permet d'avoir des informations sur : 
+- C (Complete) : Le pourcentage de gènes essentiels trouvés  
+- S (Single-copy) : Gènes trouvés en un seul exemplaire  
+- D (Duplicated) : Gènes trouvés en plusieurs copies  
+- F (Fragmented) : Gènes trouvés mais incomplets  
+- M (Missing) : Gènes totalement absents dans l'assemblage  
 
 #### Analyses : 
+En regardant ces analyses, nous pouvons voir en globalité (sur le fichier genome_hybride_complet.fasta) qu'il y a 99,5% des gènes qui ont été trouvé avec 97,7% d'entres eux en un seul exemplaire, 1,8% en dublicats, 0,5% des gènes qui sont incomplet. Nous pouvons également voir qu'aucun gène n'ont pas été retrouvé. Nous pouvons retrouvé également d'autres statistiques sur l'assemblage tel que le nombre de scaffolds et de contigs ou encore la taille de la séquence.
+En effet, nous pouvons voir avec ce rapport que la séquence contiendrait une taille de 3 161 622bp et 55 contigs.
 
+**Conclusion : Ainsi, cet assemblage hybride présente une qualité très bonne**
+
+Cependant, nous pouvons remarquer des incohérences entre les 2 rapports Quast et Busco. En effet, XXX
 
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
