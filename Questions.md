@@ -106,22 +106,48 @@ blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ..
 
 ## Mapping : 
 
-**1) What percentage of your reads map back to your contigs? Why do you think that is ?**
+**1) What percentage of your reads map back to your contigs? Why do you think that is ?** 
+**Pour le génome :** Lorsque nous avons fais le mapping du génome en mappant les reads issus d’Illumina et notre génome complet, nous obtenons 100% des reads qui ont pu être mapper. En effet, nous pouvons voir dans le fichier “resume_mapping_illumina.txt” que la sequence totale fait 423 660 reads et que le nombre de reads mappé est également de 423 660. Puisque les deux nombres sont identiques, cela veut dire que tous les reads ont trouvé leur place sur l'assemblage. De plus, il y a 99,9% des reads qui sont "properly paired" (423 424 reads), ce qui signifie que les paires-ends sont orientées correctement et à la bonne distance les uns des autres.
+ 
+**Pour le transcriptome :** D’autre pars, lorsque nous avons fait le mapping des reads du transcriptome sur notre génome complet, nous obtenons des résultats différents.  
 
+| Échantillons | Reads Totaux | Reads Mappés | % Mapping |
+| :--- | :---: | :---: | :---: |
+| ERR1797969 | 253 144  | 250 871  | 97.0% |
+| ERR1797970 | 284 544  | 282 238 | 97.1% |
+| ERR1797971 | 272 606 | 270 259  | 97.3% |
+| ERR1797972 | 267 282  |  265 027  | 97.3% |
+| ERR1797973 | 265 900  | 263 584  | 97.2% |
+| ERR1797974 | 240 416  | 238 505  | 97.5% |
+| **Moyenne** | - | - | **97.23%** |
+
+Ces résultats, ne sont donc pas parfait à 100% car en effet, il existe tout d’abord des bruit de fond, où certains reads de l'ARN sont donc de moins bonne qualité ou trop courts pour être alignés de manière unique. De plus, il y a peut-être la présence de contaminations. En effet il peut y avoir des traces d'ARN provenant de l'environnement ou de la manipulation qui ne correspondent pas à la bactérie étudiée ici. 
 
 **2) What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**  
 En effet, quelques plusieurs facteurs peuvent empêcher un bon mapping du transcriptome. Cela va dépendre de la qualité des données si il y a des erreurs de séquençage ou la présence de reads trop courts, ou encore si il y a des erreurs d'annotation. 
 En effet, il peut y avoir des différences entre prokaryotes et eukaryotes puisque en ce qui concerne les eukaryotes, le problème est l'épissage. En effet, avec un aligneur comme BWA les reads qui chevauchent deux exons ne seront pas mappés car ils seront coupés par un intron sur le génome. Par ailleurs, en ce qui concerne les prokaryotes, il n'y a pas d'introns. Ainsi, le mapping est plus simple et est linéaire. Cependant, le problème vient souvent de gènes très proches où les reads peuvent se chevaucher.
 
-3) What percentage of reads map to genes?
+
+3) How many reads do not map to genes? What does that mean? How does that • relate to the type of sequencing data you are mapping?
+**Pour le génome :** Nous avons vu que le pourcentage de mapping était de 100% donc aucun reads n'a pas pu être mappé sur le génome complet que nous avons assemblé à partir de ces reads.
+
+**Pour le transcriptome :**
+Voici le nombre de reads non-mappé sur le génome complet hybride :  
+
+| Échantillons | Reads Totaux | Reads Non-Mappés |
+| :--- | :---: | :---: |
+| ERR1797969 | 253 144  | 2 273 |
+| ERR1797970 | 284 544  | 2 306 |
+| ERR1797971 | 272 606 | 2 347 |
+| ERR1797972 | 267 282  | 2 255 |
+| ERR1797973 | 265 900  | 2 316  |
+| ERR1797974 | 240 416  | 1 911  |
+
+Donc, contrairement au mapping précédent, plusieurs reads n'ont pas pu être mappé. Cela peut être du à plusieurs causes comme dit précédemment, soit, la présence de contaminations, mais aussi à causes de la qualité des reads eux même, des séquences répétées ou du à la qualité de l'assemblage.
+
+4) What do you interpret from your read coverage differences across the genome?
 
 
-4) How many reads do not map to genes? What does that mean? How does that • relate to the type of sequencing data you are mapping?
-
-
-5) What do you interpret from your read coverage differences across the genome?
-
-
-6) Do you see big differences between replicates?
+5) Do you see big differences between replicates?
 
 
