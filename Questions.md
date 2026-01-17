@@ -128,10 +128,10 @@ En effet, quelques plusieurs facteurs peuvent empêcher un bon mapping du transc
 En effet, il peut y avoir des différences entre prokaryotes et eukaryotes puisque en ce qui concerne les eukaryotes, le problème est l'épissage. En effet, avec un aligneur comme BWA les reads qui chevauchent deux exons ne seront pas mappés car ils seront coupés par un intron sur le génome. Par ailleurs, en ce qui concerne les prokaryotes, il n'y a pas d'introns. Ainsi, le mapping est plus simple et est linéaire. Cependant, le problème vient souvent de gènes très proches où les reads peuvent se chevaucher.
 
 
-3) How many reads do not map to genes? What does that mean? How does that • relate to the type of sequencing data you are mapping?
+**3) How many reads do not map to genes? What does that mean? How does that • relate to the type of sequencing data you are mapping?**  
 **Pour le génome :** Nous avons vu que le pourcentage de mapping était de 100% donc aucun reads n'a pas pu être mappé sur le génome complet que nous avons assemblé à partir de ces reads.
 
-**Pour le transcriptome :**
+**Pour le transcriptome :**  
 Voici le nombre de reads non-mappé sur le génome complet hybride :  
 
 | Échantillons | Reads Totaux | Reads Non-Mappés |
@@ -145,9 +145,9 @@ Voici le nombre de reads non-mappé sur le génome complet hybride :
 
 Donc, contrairement au mapping précédent, plusieurs reads n'ont pas pu être mappé. Cela peut être du à plusieurs causes comme dit précédemment, soit, la présence de contaminations, mais aussi à causes de la qualité des reads eux même, des séquences répétées ou du à la qualité de l'assemblage.
 
-4) What do you interpret from your read coverage differences across the genome?
+**4) What do you interpret from your read coverage differences across the genome?**  
+Les différences de couverture observées le long du génome reflètent directement la dynamique transcriptionnelle de la souche E745. Les régions à haute couverture indiquent que les gènes sont fortement exprimés, tandis que les régions sans couverture correspondent aux gènes non transcrits. Cette distribution hétérogène est caractéristique d'une donnée transcriptome, comparée à la couverture uniforme d'un séquençage génomique.
 
-
-5) Do you see big differences between replicates?
-
+**5) Do you see big differences between replicates?**  
+D'après les résultats du mapping du transcriptome, aucune différence majeure n'a été observée entre les réplicats. En effet, les statistiques montrent une homogénéité entre les échantillons, avec des pourcentages de mapping et des nombres de reads totaux comparables (tableaux ci-dessus). Cela confirme donc la bonne reproductibilité technique de l'expérience.
 
