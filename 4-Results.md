@@ -52,25 +52,32 @@ Tout d'abord pour l'assemblage du chromosome, nous pouvons voir une présence de
 En effet, le N50 correspond à la longueur du contig qui permet d'atteindre 50 % de la taille totale de l'assemblage et le L50 correspond au nombre de contigs permettant d'atteindre 50% de la taille totale de l'assemblage. Ces mesures indiquent le degré de fragmentation. Un N50 élevé signifie que l'assemblage à bien été fait avec de longs contigs, facilitant par la suite l'annotation des gènes et la formation du génome. Et un N50 faible signifie donc que l'assemblage est très fragmenté ce qui peut être le cas lorsque il y a des zones répétitives difficiles à lire ou la présence d'une faible profondeur de séquençage.
 
 Pour les autres résultats, nous avons également de bon assemblages avec 0 assemblages incorects et avec des tailles moindres puisqu'il s'agit de plasmides. Nous notons que les nombres de contigs sont les mêmes que ceux des références ce qui témoigne donc d'une très bonne qualité d'assemblage.
+De plus, quand nous regardons le rapport crée par l'ensemble des contigs, nous pouvons confirmer cela. **XXXX**
 
 Cependant, nous savons que plus le nombre de contigs est faible est mieux l'assemblage l'est. Ainsi nous avons par la suite essayé comme dans l'article un assemblage hybride entre les reads Illumina et les reads produits par Nanopore.
 
 
 ## Assemblage : 
 ### Output : 
-L'assemblage hybride a donc donner comme précédemment des dossiers contenants les contigs (et scaffolds) de chaque reads.
-(fichiers)
+L'assemblage hybride a donc donner comme précédemment des dossiers contenants les contigs (et scaffolds) de chaque séquences. Nous avons comme précédemment fusionner aussi les contigs obtenus afin de de nouveau analyser la qualitée.
 
 ## Contrôle qualité : 
 ### 1) Quast : 
 #### Output : 
 Après l'assemblage hybride avec les reads produits par Illumina et Nanopore, nous avons obtenus donc comme précédemment, des fichiers html témoignant de leur qualité et donc de si le nombre de contigs à pu réduire.
-(fichiers)
+[quast_report_hybridCHR.html](https://github.com/user-attachments/files/24690522/quast_report_hybridCHR.html)
+[quast_report_hybridP1.html](https://github.com/user-attachments/files/24690523/quast_report_hybridP1.html)
+[quast_report_hybridP2.html](https://github.com/user-attachments/files/24690524/quast_report_hybridP2.html)
+[quast_report_hybridP3.html](https://github.com/user-attachments/files/24690525/quast_report_hybridP3.html)
+[quast_report_hybridP4.html](https://github.com/user-attachments/files/24690526/quast_report_hybridP4.html)
+[quast_report_hybridP5.html](https://github.com/user-attachments/files/24690527/quast_report_hybridP5.html)
+[quast_report_hybridP6.html](https://github.com/user-attachments/files/24690528/quast_report_hybridP6.html)
+[quast_report_genome_hybrid_complet.html](https://github.com/user-attachments/files/24690529/quast_report_genome_hybrid_complet.html)
 
 #### Analyses : 
-Nous pouvons voir dans ces analyses, quand effet, le nombre de contigs à pu réduire pour la plupart des parties. 
+Nous pouvons voir dans ces analyses, qu'en effet, le nombre de contigs à pu réduire pour la plupart des parties. 
 En effet, en ce qui concerne le chromosome, le nombre de contigs est passé de 138 à 9. De plus, l'assemblage incorrect qui était présent à pu être rectifié. Pour le plasmide 1, le nombre de contigs est passé de 39 à 3, et le plasmide 2 de 8 à 1. Cependant, les plasmides 4 et 6 ont connus un ajout d'un contig comparé à la version sans l'hybridation des reads. Les autres plasmides sont resté à 1 contigs ce qui justifie leur bonne qualité d'assemblage. 
-Ainsi, cet assemblage hybride à bien permit d'augmenter la qualité. En effet, la combinaison des reads longs de Nanopore et des reads courts d'Illumina a permit de cumuler les avantages de deux technologies complémentaires pour obtenir un génome correctement assemblé. Les reads longs produits par Nanopore sont capables de traverser intégralement les régions répétitives qui fragmentent habituellement les assemblages classiques permettant de combler des gaps facilitant la fermeture complète du chromosome et des 6 plasmides. Même si les reads produits par Nanopore présentent un taux d'erreur plus élevé (notamment par des indels), l'ajout des reads d'Illumina, permet de garantir que la séquence finale est exacte afin d'identifier sans erreur les gènes et les mutations de résistance. En effet, étant donné que les reads d'Illumina sont extrement précis, ils servent d'étape de « polissage » (polishing).
+Ainsi, cet assemblage hybride à bien permit d'augmenter positivement la qualité. En effet, la combinaison des reads longs de Nanopore et des reads courts d'Illumina a permit de cumuler les avantages de deux technologies complémentaires pour obtenir un génome correctement assemblé. Les reads longs produits par Nanopore sont capables de traverser intégralement les régions répétitives qui fragmentent habituellement les assemblages classiques permettant de combler des gaps facilitant la fermeture complète du chromosome et des 6 plasmides. Même si les reads produits par Nanopore présentent un taux d'erreur plus élevé (notamment par des indels), l'ajout des reads d'Illumina, permet de garantir que la séquence finale est exacte afin d'identifier sans erreur les gènes et les mutations de résistance. En effet, étant donné que les reads d'Illumina sont extrement précis, ils servent d'étape de « polissage » (polishing).
 
 Afin de vérifier la bonne qualité de cet assemblage, nous avons utilisé un autre logiciel détaillant d'autres paramètres de qualité.
 
