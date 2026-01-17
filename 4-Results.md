@@ -26,9 +26,8 @@ Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour
 
 ## Assemblage : 
 ### Output : 
-Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage issus d'Illumina. Nous avons donc obtenu un dossier contenant un fichier fasta contenants les contigs et les scaffolds. En effet, un nettoyage des reads n'a pas été nécessaire ici car ces derniers était déja de bonne qualité.
-(fichiers
-+ genome_illumina_complet.fasta)
+Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage issus d'Illumina. Nous avons donc obtenu un dossier contenant un fichier fasta contenants les contigs et les scaffolds. En effet, un nettoyage des reads n'a pas été nécessaire ici car ces derniers était déja de bonne qualité.  
+(fichiers + genome_illumina_complet.fasta)
 
 ### Analyses : 
 Cette étape repose donc sur le chevauchement de reads entre eux, où les parties identiques ou très similaires sont utilisées pour relier les fragments et former des séquences plus longues : les contigs. Ils constitues donc le regroupement de plusieurs reads. Ces contigs peuvent ensuite être organisés en scaffolds où les parties non reconnues sont taguées avec des 'N' pour 'unknown'. Ce scaffold constitue donc l'assemblage 'final' des reads. Ainsi pour évaluer la qualité de cet assemblage, un contrôle qualité est nécéssaire.
@@ -36,14 +35,23 @@ Cette étape repose donc sur le chevauchement de reads entre eux, où les partie
 ## Contrôle qualité :  
 ### 1) Quast :  
 #### Output :  
-La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme références les fichiers présent dans les raw_data pour chacun des assemblages. Ce logiciel nous a donc permit d'obtenir des dossiers contenant un rapport HTML témoignant de la qualité de ces assemblages, ainsi que d'autres fichiers précisant cette qualité.
-(fichier html)
+La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme références les fichiers présent dans les "raw_data" pour chacun des assemblages ainsi que la référence E745.fasta avec une fusion des contigs obtenus. Ce logiciel nous a donc permit d'obtenir des dossiers contenant un rapport HTML témoignant de la qualité de ces assemblages, ainsi que d'autres fichiers précisant cette qualité.
+(fichiers html quast genome_illumina_complet.fasta)
+[quast_report_illumina_CHR.html](https://github.com/user-attachments/files/24690188/quast_report_illumina_CHR.html)
+[quast_report_illumina_PL1.html](https://github.com/user-attachments/files/24690190/quast_report_illumina_PL1.html)
+[quast_report_illumina_PL2.html](https://github.com/user-attachments/files/24690191/quast_report_illumina_PL2.html)
+[quast_report_illumina_PL3.html](https://github.com/user-attachments/files/24690192/quast_report_illumina_PL3.html)
+[quast_report_illumina_PL4.html](https://github.com/user-attachments/files/24690193/quast_report_illumina_PL4.html)
+[quast_report_illumina_PL5.html](https://github.com/user-attachments/files/24690194/quast_report_illumina_PL5.html)
+[quast_report_illumina_PL6.html](https://github.com/user-attachments/files/24690195/quast_report_illumina_PL6.html)
+
 
 #### Analyses: 
-En regardant les fichiers produits, nous pouvons observer que la plupart des assemblages sont corrects. En effet, en comparant à chacun la référence qui correspond, le nombre de contigs est le même. Tout d'abord pour l'assemblage du chromosome, nous pouvons voir une présence de 138 contigs, ce qui reste une qunatité énorme mais pour une longueur totale de 2765010 bp bp. Parmi cette taille il y a 2 625 485 bp qui ont été aligné où le contig le plus large fait une taille de 114 326 bp avec 1 seul assemblages incorects. En ce qui concerne le N50 nous avons une valeur de 44 079 bp et pour le L50 une valeur de 17. 
+En regardant les fichiers produits, nous pouvons observer que la plupart des assemblages sont corrects. En effet, en comparant chacun à la référence qui correspond, le nombre de contigs est le même.  
+Tout d'abord pour l'assemblage du chromosome, nous pouvons voir une présence de 138 contigs, ce qui reste une quantité énorme mais pour une longueur totale de 2765010 bp cela reste un bon nombre. Parmi cette taille il y a 2 625 485 bp qui ont été alignés où le contig le plus large fait une taille de 114 326 bp avec 1 seul assemblages incorects. En ce qui concerne le N50 nous avons une valeur de 44 079 bp et pour le L50 une valeur de 17. 
 En effet, le N50 correspond à la longueur du contig qui permet d'atteindre 50 % de la taille totale de l'assemblage et le L50 correspond au nombre de contigs permettant d'atteindre 50% de la taille totale de l'assemblage. Ces mesures indiquent le degré de fragmentation. Un N50 élevé signifie que l'assemblage à bien été fait avec de longs contigs, facilitant par la suite l'annotation des gènes et la formation du génome. Et un N50 faible signifie donc que l'assemblage est très fragmenté ce qui peut être le cas lorsque il y a des zones répétitives difficiles à lire ou la présence d'une faible profondeur de séquençage.
 
-Pour les autres résultats, nous avons également de bon assemblages avec 0 assemblages incorects et avec des tailles moindres puisqu'il s'agit de plasmides. Nous notons que les nombres de contigs sont les mêmes que ceux des références ce qui est très bien.
+Pour les autres résultats, nous avons également de bon assemblages avec 0 assemblages incorects et avec des tailles moindres puisqu'il s'agit de plasmides. Nous notons que les nombres de contigs sont les mêmes que ceux des références ce qui témoigne donc d'une très bonne qualité d'assemblage.
 
 Cependant, nous savons que plus le nombre de contigs est faible est mieux l'assemblage l'est. Ainsi nous avons par la suite essayé comme dans l'article un assemblage hybride entre les reads Illumina et les reads produits par Nanopore.
 
