@@ -73,10 +73,15 @@ output : dossier contenant un fichier fasta des contigs et un fichier fasta des 
 ## Contrôle qualité :  
 ### 1) Quast : 
 **Principe :** Un contrôle qualité est en effet nécéssaire après l'assemblage des reads pour voir si cet assemblage a été réalisé correctement. Pour cela l'utilisation de logiciels tel que Quast permet de déterminer des informations précises sur cet assemblage pour évaluer sa qualité. En effet, Quast permet d'obtenir des indices comme la taille du génome, le nombre de contigs ou le N50 et le L50. 
+Pour ce contrôle qualité, nous avons donc utilisé chaque fichiers contenants les contigs de chaque séquences (chromosomes + plasmides) en les comparant à leur référence associées.
+De plus, nous avons égallement fusionner tous les contigs obtenus et réalisé un contrôle de la qualité globale en la comparant au fichier "E745.fasta" contenant l'ensemble des contigs.
 
 **Logiciel :** Quast
 
 **Commande :**
+```
+cat contigsCHR contigsP1.fasta contigsP2.fasta contigsP3.fasta contigsP4.fasta contigsP5.fasta contigsP6.fasta > genome_illumina_complet.fasta
+```
 ```
 python3 ../../../../software/quast-5.3.0/quast.py ../../../../alignment/illumina/alignment_illuminaCHR/contigs.fasta -r ../../../../raw_data/genome/E745.CP014529.1.CHR -o quast_report_illumina_CHR
 ```
