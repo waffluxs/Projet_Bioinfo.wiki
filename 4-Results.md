@@ -4,9 +4,12 @@
 ### Output : 
 Après le séquencage des échantillons ADN, la qualité des reads produits à été évaluée avec le logiciel FastQC puis avec MultiQC.
 En sortie, les 3 fichiers HTML suivant ont été produits :  
-(fichier 1)  
-(fichier 2)  
-(fichier 3)  
+
+[multiqc_report_illumina.html](https://github.com/user-attachments/files/24690052/multiqc_report_illumina.html)
+
+[multiqc_report_nanopore.html](https://github.com/user-attachments/files/24690054/multiqc_report_nanopore.html)
+
+[multiqc_report_pacbio.html](https://github.com/user-attachments/files/24690056/multiqc_report_pacbio.html)
 
 La qualité des reads est calculée grâce à un Phred score. En effet, dans un fichier fastq, la qualité est décrite au niveau de la quatrième lignes par reads, par des caractères où chacun d'entre eux correspond à la qualité d’une base. Chaque caractère est associé à un score Phred. Par exemple le caractère "!" est associé au score de 0. Ainsi, plus le score est élevé et plus la base est fiable. Les logiciels de qualité regarde donc ce score est en mesure d'autres paramètres tous regroupé dans ces rapports.
 
@@ -23,16 +26,16 @@ Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour
 
 ## Assemblage : 
 ### Output : 
-Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage par Illumina qui a donné un résultat positif au niveau de sa qualité. Nous avons donc obtenu un dossier contenant un fichier fasta contenants les contigs et les scaffolds.
-(fichiers)
+Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage issus d'Illumina. Nous avons donc obtenu un dossier contenant un fichier fasta contenants les contigs et les scaffolds. En effet, un nettoyage des reads n'a pas été nécessaire ici car ces derniers était déja de bonne qualité.
+(fichiers
++ genome_illumina_complet.fasta)
 
 ### Analyses : 
 Cette étape repose donc sur le chevauchement de reads entre eux, où les parties identiques ou très similaires sont utilisées pour relier les fragments et former des séquences plus longues : les contigs. Ils constitues donc le regroupement de plusieurs reads. Ces contigs peuvent ensuite être organisés en scaffolds où les parties non reconnues sont taguées avec des 'N' pour 'unknown'. Ce scaffold constitue donc l'assemblage 'final' des reads. Ainsi pour évaluer la qualité de cet assemblage, un contrôle qualité est nécéssaire.
 
-
-## Contrôle qualité : 
-### 1) Quast : 
-#### Output : 
+## Contrôle qualité :  
+### 1) Quast :  
+#### Output :  
 La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme références les fichiers présent dans les raw_data pour chacun des assemblages. Ce logiciel nous a donc permit d'obtenir des dossiers contenant un rapport HTML témoignant de la qualité de ces assemblages, ainsi que d'autres fichiers précisant cette qualité.
 (fichier html)
 
