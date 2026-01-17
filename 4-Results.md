@@ -35,15 +35,15 @@ Cette étape repose donc sur le chevauchement de reads entre eux, où les partie
 ## Contrôle qualité :  
 ### 1) Quast :  
 #### Output :  
-La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme références les fichiers présent dans les "raw_data" pour chacun des assemblages ainsi que la référence E745.fasta avec une fusion des contigs obtenus. Ce logiciel nous a donc permit d'obtenir des dossiers contenant un rapport HTML témoignant de la qualité de ces assemblages, ainsi que d'autres fichiers précisant cette qualité.
-(fichiers html quast genome_illumina_complet.fasta)
-[quast_report_illumina_CHR.html](https://github.com/user-attachments/files/24690188/quast_report_illumina_CHR.html)
-[quast_report_illumina_PL1.html](https://github.com/user-attachments/files/24690190/quast_report_illumina_PL1.html)
-[quast_report_illumina_PL2.html](https://github.com/user-attachments/files/24690191/quast_report_illumina_PL2.html)
-[quast_report_illumina_PL3.html](https://github.com/user-attachments/files/24690192/quast_report_illumina_PL3.html)
-[quast_report_illumina_PL4.html](https://github.com/user-attachments/files/24690193/quast_report_illumina_PL4.html)
-[quast_report_illumina_PL5.html](https://github.com/user-attachments/files/24690194/quast_report_illumina_PL5.html)
-[quast_report_illumina_PL6.html](https://github.com/user-attachments/files/24690195/quast_report_illumina_PL6.html)
+La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme références les fichiers présent dans les "raw_data" pour chacun des assemblages ainsi que la référence E745.fasta avec une fusion des contigs obtenus. Ce logiciel nous a donc permit d'obtenir des dossiers contenant un rapport HTML témoignant de la qualité de ces assemblages, ainsi que d'autres fichiers précisant cette qualité.  
+(fichiers html quast genome_illumina_complet.fasta)  
+[quast_report_illumina_CHR.html](https://github.com/user-attachments/files/24690188/quast_report_illumina_CHR.html)  
+[quast_report_illumina_PL1.html](https://github.com/user-attachments/files/24690190/quast_report_illumina_PL1.html)  
+[quast_report_illumina_PL2.html](https://github.com/user-attachments/files/24690191/quast_report_illumina_PL2.html)  
+[quast_report_illumina_PL3.html](https://github.com/user-attachments/files/24690192/quast_report_illumina_PL3.html)  
+[quast_report_illumina_PL4.html](https://github.com/user-attachments/files/24690193/quast_report_illumina_PL4.html)  
+[quast_report_illumina_PL5.html](https://github.com/user-attachments/files/24690194/quast_report_illumina_PL5.html)  
+[quast_report_illumina_PL6.html](https://github.com/user-attachments/files/24690195/quast_report_illumina_PL6.html)  
 
 
 #### Analyses: 
