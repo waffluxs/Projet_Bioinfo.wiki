@@ -209,6 +209,9 @@ samtools sort: logiciel et algorithme
 **input :**  fichier .bam  
 **output :** fichier .txt (texte)  
 
+## Autres étapes : 
+En ce qui concerne les autres étapes, c'est-à-dire les étapes de corection et d'annotation, nous n'avons pas pu les faire mais ce sont les étapes qui aurait du être faites à la suite de celles précédentes.
+
 
 # 2. Etude de l’expression des gènes par ARN-seq : 
 ## Séquencage :   
@@ -318,3 +321,6 @@ Le contrôle qualité s'est fait de la même facon que dans la partie 1.
 samtools sort ERR1797969.bam -o ERR1797969_sorted.bam
 samtools stats ERR1797969_sorted.bam > ERR1797969_stats.txt
 ```
+
+## Autres étapes : 
+En ce qui concerne les autres étapes, c'est-à-dire les étapes de comptage et de l'analyse de l'expressions des gènes, nous n'avons pas pu les faire mais ce sont les étapes qui aurait du être faites à la suite de celles précédentes.
