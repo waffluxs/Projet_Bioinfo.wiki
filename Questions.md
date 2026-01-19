@@ -104,9 +104,9 @@ mapping_illuminaCHR.sam : output en fichier .sam
 
 **3) Use BLAST to verify whether all the plasmids have been properly assembled.**   
 En utilisant Blastn, nous avons pu voir avec la commande ci-dessous que les pourcentages d'identités sont tous au dessus de 90% et très proche pour la pluspart de 99% témoignant de la validité des plasmides.
-
+```
 blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ../../../raw_data/genome/E745.fasta -outfmt 6 > blast_genomecomplet_results.tsv
-
+```
 
 ## Mapping : 
 
