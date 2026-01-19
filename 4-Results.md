@@ -115,44 +115,69 @@ Cependant, nous pouvons remarquer des incohérences entre les 2 rapports Quast e
 ### Output : 
 Après séquencage de transcriptome de la même souche bactérienne par Illumina, la qualité des reads a aussi été évaluée avec FastQC puis avec MultiQC comme précédemment.
 Un rapport HTML a été obtenu qui est le suivant : 
-(fichier multiQC)
+[multiqc_report_illumina.html](https://github.com/user-attachments/files/24716573/multiqc_report_illumina.html)
+
 
 ### Analyses : 
-Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, malgrès la présence de bon phred score par bases, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%.
+Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, une bonne qualité est perçue au niveau de la qualité moyenne des bases, avec un bon score par séquences, mais nous pouvons voir qu'au niveau du contenu des séquences par base est moyennement voir pas très bonne. En effet, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%. Ainsi, malgrès la bonne distribution des longueur, la très faible présence de bases non-reconnues et de bon phred-score, la qualité de ces reads reste moyenne est nécéssite une correction.
 
 Cette qualité moyenne peut être due à plusieurs choses. En effet, comme pour les autres types de séquencages, cela peut venir de la qualité de base de l'échantillon d'ARN. Ce dernier, aurait pu être dégradé ce qui aurait pu entraîner des reads courts et une mauvaise représentation des transcrits. De plus, cela aurait pu venir au niveau de la préparation de la librairie. En effet, une mauvaise conversion de l'ARN en ADNc, une fragmentation excessive ou insuffisante et un biais lors de la PCR peuvent e^tre des causes possibles. Une mauvaise qualité peut aussi être due une baisse de la qualité en fin de read, la présence de contamination ou une duplication excessives de reads par une amplification trop importante. La présence d'adaptateurs non retirée sur les séquence est aussi et surement la cause la plus majeures de cette mauvaise qualité.
-Ainsi un netoyage de ces reads va être necessaire pour éliminer le reste des adaptateurs ainsi que pour améliorer finalement la qualité globale de ces reads.
+
+**Conclusion :** Ainsi un netoyage de ces reads va être necessaire pour éliminer le reste des adaptateurs ainsi que pour améliorer finalement la qualité globale de ces reads.
 
 
 ## Nettoyage :  
-Un premier nettoyage des reads du transcriptome à été réalisé avec le fichier (adapteurs.fa) de base, donnant finalement une qualité inchangé par rapport au résultats constaté avant. Ainsi, nous avons testé d'autres adaptateurs chacun leur tour sur les reads afin de voir lequel permettait une meilleure qualité globale des ces derniers. Parmis eux, nous avons essayé les adaptateurs suivants: 
-- NexteraPE-PE
-- TruSeq2-PE
-- TruSeq3-PE (fichier)
-- TruSeq3-PE2
+Un premier nettoyage des reads du transcriptome à été réalisé avec le fichier "adapteurs.fa" de base, donnant finalement une qualité inchangé par rapport au résultats constaté avant.
 
-La qualité à été vérifiée avec les logiciel FastQC et MultiQC afin de choisir lequel permet une meilleure qualité globale.
-Ainsi, c'est l'adaptateur TruSeq3-PE (fichier) qui permettait une meilleure qualité des reads.
+Ainsi, nous avons testé d'autres adaptateurs chacun leur tour sur les reads afin de voir lequel permettait une meilleure qualité globale des ces derniers. Parmis eux, nous avons essayé les adaptateurs suivants: 
+- NexteraPE-PE  
+- TruSeq2-PE  
+- TruSeq3-PE  
+- TruSeq3-PE2  
 
 ### Output : 
-En effet, après analyse de la qualité des reads suite au séquencage, un nettoyage à été fait avec le logiciel Trimmmomatic et avec l'adaptateur TruSeq3-PE.
-Ce nettoyage a donc crée des fichiers paired et des fichiers unpaired pour chaque reads (forward et reverse)
-(fichiers)
+En effet, après analyse de la qualité des reads suite au séquencage, un nettoyage à été fait avec le logiciel Trimmmomatic et avec plusieurs adaptateurs. Ce nettoyage a donc crée des fichiers paired et des fichiers unpaired pour chaque reads (forward et reverse) et chaque adaptateurs testés.
 
 ### Analyses : 
-En effet, lorsque les séquences sont nettoyées, 2 types de fichiers sont crées par reads : un fichier paired et un fichier unpaired. Ces fichiers permettent ainsi de différencier les séquences qui seront gardées pour la suite et les parties rejetées. Ainsi pour des données en paired-end (forward et reverse), on obtient 4 fichiers de sortie. Les fichiers paired sont donc les fichiers contenant les reads conservés qui seront donc utilisés pour la suite des analyses. Et les fichiers unpaired sont donc les fichiers contenant les reads non conservés. Pour savoir si le nettoyage à été réalisé correctement et si cela a permit d'améliorer la qualité des reads, une étape de controle qualité est requise avec les logiciels FastQC et MultiQC.
+En effet, lorsque les séquences sont nettoyées, 2 types de fichiers sont crées par reads : un fichier paired et un fichier unpaired. Ces fichiers permettent ainsi de différencier les séquences qui seront gardées pour la suite et les parties rejetées. Ainsi pour des données en paired-end (forward et reverse), on obtient 4 fichiers de sortie. Les fichiers paired sont donc les fichiers contenant les reads conservés qui seront donc utilisés pour la suite des analyses. Et les fichiers unpaired sont donc les fichiers contenant les reads non conservés. 
+Pour savoir si le nettoyage à été réalisé correctement et si cela a permit d'améliorer la qualité des reads, une étape de controle qualité est requise avec les logiciels FastQC et MultiQC.
 
 ## Contrôle qualité : 
 ### Output : 
-Un fichier MultiQC a donc été généré suite au nettoyage avec l'adaptateur (TruSeq3-PE.fa) et la production de tous les fichiers FastQC de ces reads.
-(fichier MultiQC) 
+La qualité à donc été vérifiée avec les logiciel FastQC et MultiQC afin de choisir lequel de ces adaptateurs permetait une meilleure qualité globale.
+Pour les adaptateurs "de base" nous avons eu le rapport HTML suivant :   
+[multiqc_report_adapters.fa.html](https://github.com/user-attachments/files/24717312/multiqc_report_adapters.fa.html)  
+
+Au vu de sa qualité nous avons testés d'autres adaptateurs qui ont donnés les rapport HTML suivant : 
+[multiqc_report_NexteraPE.html](https://github.com/user-attachments/files/24717324/multiqc_report_NexteraPE.html)  
+[multiqc_report_TruSeq2PE.html](https://github.com/user-attachments/files/24717420/multiqc_report_TruSeq2PE.html)  
+[multiqc_report_TrueSeq3PE.html](https://github.com/user-attachments/files/24717432/multiqc_report_TrueSeq3PE.html)  
+[multiqc_report_TruSeq3PE2.html](https://github.com/user-attachments/files/24717463/multiqc_report_TruSeq3PE2.html)  
+
 
 ### Analyses : 
-Après avoir réalisé un nettoyage des séquences avec l'adaptateur TruSeq3-PE, la qualité a de-nouveau été vérifiée avec les logiciels FastQC et MultiQC comme précédemment.  
-En comparant ce rapport avec celui de départ, nous avons pu observer que la qualité globale à largement été affectée positivement. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.
+Après avoir réalisé un nettoyage des séquences avec plusieurs adaptateurs, la qualité a de-nouveau été vérifiée avec les logiciels FastQC et MultiQC comme précédemment.  
+En comparant ces rapports avec celui de départ, nous avons pu observer que la qualité globale à largement été affectée positivement et nottament avec le nettoyage avec l'adaptateur TruSeq3-PE. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.
 
-## Assemblage : 
+Ainsi, c'est l'adaptateur TruSeq3-PE qui permettait une meilleure qualité des reads.
+
+## Mapping / Alignement : 
+### Ouput : 
+Lors du mapping des reads du transcriptome avec le génome complet précédemment assemblé, nous avons du indéxer ce dernier fichier. Puis nous avons réalisé le mapping avec le logiciel BWA nous donnant donc un fichier .sam pour chaque séquences (6 fichiers en tout).
+
+### Analyses : 
+XXX
+
+## Conversion des données : 
 ### Output : 
-
+Les fichiers .sam obtenu après l'alignement avec comme référence notre génome complet hybride, nous les avons convertis en fichier .bam afin qu'ils soient lisibles, nous donnant de la même façon, 6 fichiers .bam (1 par séquences).
 
 ### Analyses : 
+XXX
+
+## Contrôle qualité : 
+### Output : 
+Après conversion, les fichiers 
+
+### Analyses : 
+
