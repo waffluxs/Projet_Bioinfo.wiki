@@ -157,13 +157,12 @@ Au vu de sa qualité nous avons testés d'autres adaptateurs qui ont donnés les
 
 ### Analyses : 
 Après avoir réalisé un nettoyage des séquences avec plusieurs adaptateurs, la qualité a de-nouveau été vérifiée avec les logiciels FastQC et MultiQC comme précédemment.  
-En comparant ces rapports avec celui de départ, nous avons pu observer que la qualité globale à largement été affectée positivement et nottament avec le nettoyage avec l'adaptateur TruSeq3-PE. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.
-
-Ainsi, c'est l'adaptateur TruSeq3-PE qui permettait une meilleure qualité des reads.
+En comparant ces rapports avec celui de départ, nous avons pu observer que la qualité globale à largement été affectée positivement et nottament grâce au nettoyage avec l'adaptateur TruSeq3-PE. En effet, nous avons pu observer que ce nettoyage a permit d'améliorer le contenu de base GC, la duplication des séquences ainsi que le contenu des adaptateurs passant à un pourcentage inférieur à 5%. Nous avons donc utilisé ces reads néttoyés pour la suite de l'analyse.  
+Ainsi, c'est l'adaptateur TruSeq3-PE qui permettait une meilleure qualité des reads. Nous avons donc utilisé les reads nettoyés de cette adaptateur pour la suite des analyses.
 
 ## Mapping / Alignement : 
 ### Ouput : 
-Lors du mapping des reads du transcriptome avec le génome complet précédemment assemblé, nous avons du indéxer ce dernier fichier. Puis nous avons réalisé le mapping avec le logiciel BWA nous donnant donc un fichier .sam pour chaque séquences (6 fichiers en tout).
+Lors du mapping des reads du transcriptome avec comme référence le génome complet précédemment assemblé, nous avons du indéxer ce dernier fichier. Puis nous avons réalisé le mapping avec le logiciel BWA nous donnant donc un fichier .sam pour chaque séquences (6 fichiers en tout).
 
 ### Analyses : 
 XXX
@@ -177,7 +176,14 @@ XXX
 
 ## Contrôle qualité : 
 ### Output : 
-Après conversion, les fichiers 
+Après conversion, les fichiers ont été analysés toujours avec le logiciel Samtools, qui ont ensuite donnés des fichiers de statistiques. Nous en avons extrait les résumés pour que l'analyse soit plus compréhensible que voici :  
+ 
+[resume_ERR1797969.txt](https://github.com/user-attachments/files/24719864/resume_ERR1797969.txt)  
+[resume_ERR1797970.txt](https://github.com/user-attachments/files/24719865/resume_ERR1797970.txt)  
+[resume_ERR1797971.txt](https://github.com/user-attachments/files/24719867/resume_ERR1797971.txt)  
+[resume_ERR1797972.txt](https://github.com/user-attachments/files/24719873/resume_ERR1797972.txt)  
+[resume_ERR1797973.txt](https://github.com/user-attachments/files/24719875/resume_ERR1797973.txt)  
+[resume_ERR1797974.txt](https://github.com/user-attachments/files/24719876/resume_ERR1797974.txt)  
 
 ### Analyses : 
-
+Lors de l'analyse de ces statistiques, nous avons pu remarquer tout d'abord que XXX
