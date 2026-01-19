@@ -27,7 +27,6 @@ Une mauvaise qualité de ces séquencage peut avoir plusieurs conséquences pour
 ## Assemblage : 
 ### Output : 
 Après avoir analysé la qualité des reads des 3 types de séquencages, nous avons assembler les reads du séquencage issus d'Illumina. Nous avons donc obtenu un dossier contenant un fichier fasta contenants les contigs et les scaffolds. En effet, un nettoyage des reads n'a pas été nécessaire ici car ces derniers était déja de bonne qualité.  
-(fichiers + genome_illumina_complet.fasta)
 
 ### Analyses : 
 Cette étape repose donc sur le chevauchement de reads entre eux, où les parties identiques ou très similaires sont utilisées pour relier les fragments et former des séquences plus longues : les contigs. Ils constitues donc le regroupement de plusieurs reads. Ces contigs peuvent ensuite être organisés en scaffolds où les parties non reconnues sont taguées avec des 'N' pour 'unknown'. Ce scaffold constitue donc l'assemblage 'final' des reads. Ainsi pour évaluer la qualité de cet assemblage, un contrôle qualité est nécéssaire.
