@@ -111,9 +111,10 @@ En effet, nous pouvons voir avec ce rapport que la séquence contiendrait une ta
 Cependant, nous pouvons remarquer des incohérences entre les 2 rapports Quast et Busco. En effet, XXX
 
 ## Mapping / Alignement : 
-Nous avons décidé de réaliser un mapping de notre génome complet, tout d'abord avec les reads issus d'Illumina afin de vérifier sa précision et ensuite avec la référence que nous avions pour voir sa complétude.
+Nous avons décidé de réaliser un mapping de notre génome complet avec les reads issus d'Illumina afin de vérifier sa précision et sa complétude.  
+
 ### Output :  
-Nous avons donc obtenus pour les 2 cas, des fichiers .sam après indéxation de notre génome complet.
+Nous avons donc obtenus des fichiers .sam après indéxation de notre génome complet pour chaque reads.
 
 ## Conversion de données : 
 ### Output :  
@@ -121,15 +122,12 @@ Après le mapping, nous avons du convertir les fichiers .sam en fichier .bam car
 
 ## Contrôle qualité : 
 ### Output :  
-Après avoir convertis les fichiers, nous les avons donc analysés à l'aide du logiciel Samtools où l'on en a extrait les informations statistiques principales que voici :  
+Après avoir convertis les fichiers, nous les avons fusionés et donc analysés à l'aide du logiciel Samtools où l'on en a extrait les informations statistiques principales que voici :  
 [resume_mapping_illumina.txt](https://github.com/user-attachments/files/24720716/resume_mapping_illumina.txt)  
-(fichiers)
+
 
 ### Analyses : 
-**Pour ce qui est du mapping du génome avec les reads d'Illumina**, l'analyse des statistiques à pu montrer un alignement d'une qualité exceptionnelle entre ces reads et l'assemblage génomique que nous avons réalisé. En effet, au niveau de l'efficacité du Mapping, le taux de mapping est de 100 %, avec 423 660 reads alignés sur 423 660 séquences totales, ce qui signifie qu'aucun read n'a été laissé de côté. Au niveau de la qualité de l'appariement, le pourcentage de reads correctement appariés (properly paired) est extrêmement élevé puisqu'il s'élève à 99,9 %, indiquant que la structure de l'assemblage est très cohérente avec la distance et l'orientation attendues des fragments de séquençage. Nous pouvons également remarquer que le taux d'erreur est très faible étant de 0,198 %, et que la qualité moyenne des bases est de 36,4%, ce qui garantit une grande fiabilité dans l'identification des nucléotides. Enfin, au niveau de la fiabilité des données, aucune séquence n'a été dupliquée, et le nombre de reads avec un score de qualité de mapping nul (MQ0) reste raisonnable puisqu'il atteint la valeur d'environ 7,5 %, suggérant une faible ambiguïté d'alignement malgré la nature répétitive potentielle de certaines zones du génome.  
-
-**Pour ce qui est du mapping avec la référence que nous avions**, l'analyse des statistiques à montrée, 
-
+L'analyse des statistiques à pu montrer un alignement d'une qualité exceptionnelle entre les reads d'Illumina et l'assemblage génomique que nous avons réalisé. En effet, au niveau de l'efficacité du Mapping, le taux de mapping est de 100 %, avec 423 660 reads alignés sur 423 660 séquences totales, ce qui signifie qu'aucun read n'a été laissé de côté. Au niveau de la qualité de l'appariement, le pourcentage de reads correctement appariés (properly paired) est extrêmement élevé puisqu'il s'élève à 99,9 %, indiquant que la structure de l'assemblage est très cohérente avec la distance et l'orientation attendues des fragments de séquençage. Nous pouvons également remarquer que le taux d'erreur est très faible étant de 0,198 %, et que la qualité moyenne des bases est de 36,4%, ce qui garantit une grande fiabilité dans l'identification des nucléotides. Enfin, au niveau de la fiabilité des données, aucune séquence n'a été dupliquée, et le nombre de reads avec un score de qualité de mapping nul (MQ0) reste raisonnable puisqu'il atteint la valeur d'environ 7,5 %, suggérant une faible ambiguïté d'alignement malgré la nature répétitive potentielle de certaines zones du génome.  
 
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
@@ -137,7 +135,6 @@ Après avoir convertis les fichiers, nous les avons donc analysés à l'aide du 
 Après séquencage de transcriptome de la même souche bactérienne par Illumina, la qualité des reads a aussi été évaluée avec FastQC puis avec MultiQC comme précédemment.
 Un rapport HTML a été obtenu qui est le suivant : 
 [multiqc_report_illumina.html](https://github.com/user-attachments/files/24716573/multiqc_report_illumina.html)
-
 
 ### Analyses : 
 Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, une bonne qualité est perçue au niveau de la qualité moyenne des bases, avec un bon score par séquences, mais nous pouvons voir qu'au niveau du contenu des séquences par base est moyennement voir pas très bonne. En effet, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%. Ainsi, malgrès la bonne distribution des longueur, la très faible présence de bases non-reconnues et de bon phred-score, la qualité de ces reads reste moyenne est nécéssite une correction.
@@ -219,4 +216,4 @@ Avec un taux de reads correctement appariés comprit entre 97,0 % et 97,5 %  et 
 Ces résultats, montrent donc que la plupart des reads ont pu retrouvé leur place par rapport à la référence. Cependant, il ne sont donc pas parfait à 100% car en effet, il existe tout d’abord des bruit de fond, où certains reads de l'ARN sont qui sont surement de moins bonne qualité ou trop courts pour être alignés de manière unique. De plus, il y a peut-être la présence de contaminations. En effet il peut y avoir des traces d'ARN provenant de l'environnement ou de la manipulation qui ne correspondent pas à la bactérie étudiée ici.  
 De plus, nous avons pu observer qu'il n'y aucunes reads dupliqués, aucun contrôle qualité qui à échoué, que la qualité moyenne des bases est excellente (Phred score de 37,3) et que le taux d'erreur est très faible (d'environs 0,45% pour toutes les séquences), ce qui valide la précision de l'assemblage au niveau des régions codantes. La distribution de la taille des inserts autour de 137 à 150 pb, est cohérente pour une bibliothèque RNA-seq et confirme donc la robustesse de nos contigs.
 
-**Conclusion :** L'analyse des rapports du mapping montre donc une qualité exceptionnelle et homogène sur l'ensemble des échantillons.
+**Conclusion :** L'analyse des rapports du mapping montre donc une qualité exceptionnelle et homogène sur l'ensemble des échantillons. En effet, Le taux de mapping confirme que la quasi-totalité des transcrits trouve leur correspondance exacte dans l'assemblage. Cela prouve que les gènes ne sont pas seulement présents, mais qu'ils ont été correctement reconstruits lors de la fusion des contigs, sans cassures majeures au sein des séquences codantes. De plus, l'assemblage offre une précision de séquence suffisante pour garantir que les codons et les cadres de lecture des gènes sont fiables.
