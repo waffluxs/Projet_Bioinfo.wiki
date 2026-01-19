@@ -2,7 +2,7 @@
 ## Contrôle qualité :   
 
 ### Output : 
-Après le séquencage des échantillons ADN, la qualité des reads produits à été évaluée avec le logiciel FastQC puis avec MultiQC.
+Après le séquencage des échantillons ADN, la qualité des reads produits à été évaluée avec le logiciel FastQC puis avec MultiQC.  
 En sortie, les 3 fichiers HTML suivant ont été produits :  
 
 [multiqc_report_illumina.html](https://github.com/user-attachments/files/24690052/multiqc_report_illumina.html)
@@ -35,7 +35,6 @@ Cette étape repose donc sur le chevauchement de reads entre eux, où les partie
 ### 1) Quast :  
 #### Output :  
 La qualité de l'assemblage a donc tout d'abord été analysée avec le logiciel Quast. Pour évaluer cette qualité nous avons utiliser comme références les fichiers présent dans les "raw_data" pour chacun des assemblages ainsi que la référence E745.fasta avec une fusion des contigs obtenus. Ce logiciel nous a donc permit d'obtenir des dossiers contenant un rapport HTML témoignant de la qualité de ces assemblages, ainsi que d'autres fichiers précisant cette qualité.  
-
 [quast_report_genome_illumina_complet.html](https://github.com/user-attachments/files/24712191/quast_report_genome_illumina_complet.html)  
 [quast_report_illumina_CHR.html](https://github.com/user-attachments/files/24690188/quast_report_illumina_CHR.html)  
 [quast_report_illumina_PL1.html](https://github.com/user-attachments/files/24690190/quast_report_illumina_PL1.html)  
@@ -65,16 +64,16 @@ L'assemblage hybride a donc donner comme précédemment des dossiers contenants 
 #### Output : 
 Après l'assemblage hybride avec les reads produits par Illumina et Nanopore, nous avons obtenus donc comme précédemment, des fichiers html témoignant de leur qualité et donc de si le nombre de contigs à pu réduire.
 
-[quast_report_hybridCHR.html](https://github.com/user-attachments/files/24690522/quast_report_hybridCHR.html)
-[quast_report_hybridP1.html](https://github.com/user-attachments/files/24690523/quast_report_hybridP1.html)
-[quast_report_hybridP2.html](https://github.com/user-attachments/files/24690524/quast_report_hybridP2.html)
-[quast_report_hybridP3.html](https://github.com/user-attachments/files/24690525/quast_report_hybridP3.html)
-[quast_report_hybridP4.html](https://github.com/user-attachments/files/24690526/quast_report_hybridP4.html)
-[quast_report_hybridP5.html](https://github.com/user-attachments/files/24690527/quast_report_hybridP5.html)
-[quast_report_hybridP6.html](https://github.com/user-attachments/files/24690528/quast_report_hybridP6.html)
-[quast_report_genome_hybrid_complet.html](https://github.com/user-attachments/files/24690529/quast_report_genome_hybrid_complet.html)
+[quast_report_hybridCHR.html](https://github.com/user-attachments/files/24690522/quast_report_hybridCHR.html)  
+[quast_report_hybridP1.html](https://github.com/user-attachments/files/24690523/quast_report_hybridP1.html)  
+[quast_report_hybridP2.html](https://github.com/user-attachments/files/24690524/quast_report_hybridP2.html)  
+[quast_report_hybridP3.html](https://github.com/user-attachments/files/24690525/quast_report_hybridP3.html)  
+[quast_report_hybridP4.html](https://github.com/user-attachments/files/24690526/quast_report_hybridP4.html)  
+[quast_report_hybridP5.html](https://github.com/user-attachments/files/24690527/quast_report_hybridP5.html)  
+[quast_report_hybridP6.html](https://github.com/user-attachments/files/24690528/quast_report_hybridP6.html)  
+[quast_report_genome_hybrid_complet.html](https://github.com/user-attachments/files/24690529/quast_report_genome_hybrid_complet.html)  
 
-[quast_report_genomecomplet_comparison.html](https://github.com/user-attachments/files/24713727/quast_report_genomecomplet_comparison.html)
+[quast_report_genomecomplet_comparison.html](https://github.com/user-attachments/files/24713727/quast_report_genomecomplet_comparison.html)  
 
 #### Analyses : 
 Nous pouvons voir dans ces analyses, qu'en effet, le nombre de contigs à pu réduire pour la plupart des parties. 
@@ -103,7 +102,7 @@ Le logiciel Busco, permet de donner des informations sur la qualité de l'assemb
 - M (Missing) : Gènes totalement absents dans l'assemblage  
 
 #### Analyses : 
-En regardant ces analyses, nous pouvons voir en globalité (sur le fichier genome_hybride_complet.fasta) qu'il y a 99,5% des gènes qui ont été trouvé avec 97,7% d'entres eux en un seul exemplaire, 1,8% en dublicats, 0,5% des gènes qui sont incomplet. Nous pouvons également voir qu'aucun gène n'ont pas été retrouvé. Nous pouvons retrouvé également d'autres statistiques sur l'assemblage tel que le nombre de scaffolds et de contigs ou encore la taille de la séquence.
+En regardant ces analyses, nous pouvons voir en globalité (sur le fichier genome_hybride_complet.fasta) qu'il y a 99,5% des gènes qui ont été trouvé avec 97,7% d'entres eux en un seul exemplaire, 1,8% en dublicats, 0,5% des gènes qui sont incomplet. Nous pouvons également voir qu'aucun gène n'ont pas été retrouvé. Nous pouvons retrouvé également d'autres statistiques sur l'assemblage tel que le nombre de scaffolds et de contigs ou encore la taille de la séquence.  
 En effet, nous pouvons voir avec ce rapport que la séquence contiendrait une taille de 3 161 622bp et 55 contigs.
 
 **Conclusion : Ainsi, cet assemblage hybride présente une qualité très bonne**
@@ -132,9 +131,9 @@ L'analyse des statistiques à pu montrer un alignement d'une qualité exceptionn
 # 2. Etude de l’expression des gènes par ARN-seq
 ## Contrôle qualité :  
 ### Output : 
-Après séquencage de transcriptome de la même souche bactérienne par Illumina, la qualité des reads a aussi été évaluée avec FastQC puis avec MultiQC comme précédemment.
-Un rapport HTML a été obtenu qui est le suivant : 
-[multiqc_report_illumina.html](https://github.com/user-attachments/files/24716573/multiqc_report_illumina.html)
+Après séquencage de transcriptome de la même souche bactérienne par Illumina, la qualité des reads a aussi été évaluée avec FastQC puis avec MultiQC comme précédemment.  
+Un rapport HTML a été obtenu qui est le suivant :  
+[multiqc_report_illumina.html](https://github.com/user-attachments/files/24716573/multiqc_report_illumina.html)  
 
 ### Analyses : 
 Après analyse du fichier HTML produit, une qualité moyenne a été perçu pour ce séquencage. En effet, une bonne qualité est perçue au niveau de la qualité moyenne des bases, avec un bon score par séquences, mais nous pouvons voir qu'au niveau du contenu des séquences par base est moyennement voir pas très bonne. En effet, la différence des pourcentages de chaque bases sont très large pour la plupart des reads obtenues. De plus, quelques reads disposent de forte duplications et le contenu au niveau des adaptateurs est de très mauvaise qualité avec des pourcentages bien plus de 10%. Ainsi, malgrès la bonne distribution des longueur, la très faible présence de bases non-reconnues et de bon phred-score, la qualité de ces reads reste moyenne est nécéssite une correction.
@@ -147,7 +146,7 @@ Cette qualité moyenne peut être due à plusieurs choses. En effet, comme pour 
 ## Nettoyage :  
 Un premier nettoyage des reads du transcriptome à été réalisé avec le fichier "adapteurs.fa" de base, donnant finalement une qualité inchangé par rapport au résultats constaté avant.
 
-Ainsi, nous avons testé d'autres adaptateurs chacun leur tour sur les reads afin de voir lequel permettait une meilleure qualité globale des ces derniers. Parmis eux, nous avons essayé les adaptateurs suivants: 
+Ainsi, nous avons testé d'autres adaptateurs chacun leur tour sur les reads afin de voir lequel permettait une meilleure qualité globale des ces derniers. Parmis eux, nous avons essayé les adaptateurs suivants :  
 - NexteraPE-PE  
 - TruSeq2-PE  
 - TruSeq3-PE  
