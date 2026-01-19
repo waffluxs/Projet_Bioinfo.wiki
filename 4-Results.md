@@ -64,6 +64,7 @@ L'assemblage hybride a donc donner comme précédemment des dossiers contenants 
 ### 1) Quast : 
 #### Output : 
 Après l'assemblage hybride avec les reads produits par Illumina et Nanopore, nous avons obtenus donc comme précédemment, des fichiers html témoignant de leur qualité et donc de si le nombre de contigs à pu réduire.
+
 [quast_report_hybridCHR.html](https://github.com/user-attachments/files/24690522/quast_report_hybridCHR.html)
 [quast_report_hybridP1.html](https://github.com/user-attachments/files/24690523/quast_report_hybridP1.html)
 [quast_report_hybridP2.html](https://github.com/user-attachments/files/24690524/quast_report_hybridP2.html)
@@ -73,23 +74,26 @@ Après l'assemblage hybride avec les reads produits par Illumina et Nanopore, no
 [quast_report_hybridP6.html](https://github.com/user-attachments/files/24690528/quast_report_hybridP6.html)
 [quast_report_genome_hybrid_complet.html](https://github.com/user-attachments/files/24690529/quast_report_genome_hybrid_complet.html)
 
+[quast_report_genomecomplet_comparison.html](https://github.com/user-attachments/files/24713727/quast_report_genomecomplet_comparison.html)
+
 #### Analyses : 
 Nous pouvons voir dans ces analyses, qu'en effet, le nombre de contigs à pu réduire pour la plupart des parties. 
-En effet, en ce qui concerne le chromosome, le nombre de contigs est passé de 138 à 9. De plus, l'assemblage incorrect qui était présent à pu être rectifié. Pour le plasmide 1, le nombre de contigs est passé de 39 à 3, et le plasmide 2 de 8 à 1. Cependant, les plasmides 4 et 6 ont connus un ajout d'un contig comparé à la version sans l'hybridation des reads. Les autres plasmides sont resté à 1 contigs ce qui justifie leur bonne qualité d'assemblage. 
-Ainsi, cet assemblage hybride à bien permit d'augmenter positivement la qualité. En effet, la combinaison des reads longs de Nanopore et des reads courts d'Illumina a permit de cumuler les avantages de deux technologies complémentaires pour obtenir un génome correctement assemblé. Les reads longs produits par Nanopore sont capables de traverser intégralement les régions répétitives qui fragmentent habituellement les assemblages classiques permettant de combler des gaps facilitant la fermeture complète du chromosome et des 6 plasmides. Même si les reads produits par Nanopore présentent un taux d'erreur plus élevé (notamment par des indels), l'ajout des reads d'Illumina, permet de garantir que la séquence finale est exacte afin d'identifier sans erreur les gènes et les mutations de résistance. En effet, étant donné que les reads d'Illumina sont extrement précis, ils servent d'étape de « polissage » (polishing).
+En effet, en ce qui concerne le chromosome, le nombre de contigs est passé de 138 à 9. De plus, l'assemblage incorrect qui était présent à pu être rectifié. Pour le plasmide 1, le nombre de contigs est passé de 39 à 3, et le plasmide 2 de 8 à 1. Cependant, les plasmides 4 et 6 ont connus un ajout d'un contig comparé à la version sans l'hybridation des reads. Les autres plasmides sont resté à 1 contigs ce qui justifie leur bonne qualité d'assemblage.  
+Ainsi, cet assemblage hybride à bien permit d'augmenter positivement la qualité de l'assemblage. En effet, la combinaison des reads longs de Nanopore et des reads courts d'Illumina a permit de cumuler les avantages de deux technologies complémentaires pour obtenir un génome correctement assemblé. Les reads longs produits par Nanopore sont capables de traverser intégralement les régions répétitives qui fragmentent habituellement les assemblages classiques permettant de combler des gaps facilitant la fermeture complète du chromosome et des 6 plasmides. Même si les reads produits par Nanopore présentent un taux d'erreur plus élevé (notamment par des indels), l'ajout des reads d'Illumina, permet de garantir que la séquence finale est exacte afin d'identifier sans erreur les gènes et les mutations de résistance. En effet, étant donné que les reads d'Illumina sont extrement précis, ils servent d'étape de « polissage » (polishing).
 
 Afin de vérifier la bonne qualité de cet assemblage, nous avons utilisé un autre logiciel détaillant d'autres paramètres de qualité.
 
 ### 2) Busco : 
 #### Output : 
 Les résultats de cette analyse ont donc été réalisé par d'autres personnes qui nous ont envoyé les rapport suivants : 
-[short_summary.specific.firmicutes_odb10.busco_output_P3.txt](https://github.com/user-attachments/files/24690609/short_summary.specific.firmicutes_odb10.busco_output_P3.txt)
-[short_summary.specific.firmicutes_odb10.busco_output_P4.txt](https://github.com/user-attachments/files/24690610/short_summary.specific.firmicutes_odb10.busco_output_P4.txt)
-[short_summary.specific.firmicutes_odb10.busco_output_P5.txt](https://github.com/user-attachments/files/24690611/short_summary.specific.firmicutes_odb10.busco_output_P5.txt)
-[short_summary.specific.firmicutes_odb10.busco_output_P6.txt](https://github.com/user-attachments/files/24690612/short_summary.specific.firmicutes_odb10.busco_output_P6.txt)
-[short_summary.specific.firmicutes_odb10.busco_output.txt](https://github.com/user-attachments/files/24690613/short_summary.specific.firmicutes_odb10.busco_output.txt)
-[short_summary.specific.firmicutes_odb10.busco_output_P1.txt](https://github.com/user-attachments/files/24690614/short_summary.specific.firmicutes_odb10.busco_output_P1.txt)
-[short_summary.specific.firmicutes_odb10.busco_output_P2.txt](https://github.com/user-attachments/files/24690615/short_summary.specific.firmicutes_odb10.busco_output_P2.txt)
+
+[short_summary.specific.firmicutes_odb10.busco_output_P3.txt](https://github.com/user-attachments/files/24690609/short_summary.specific.firmicutes_odb10.busco_output_P3.txt)  
+[short_summary.specific.firmicutes_odb10.busco_output_P4.txt](https://github.com/user-attachments/files/24690610/short_summary.specific.firmicutes_odb10.busco_output_P4.txt)  
+[short_summary.specific.firmicutes_odb10.busco_output_P5.txt](https://github.com/user-attachments/files/24690611/short_summary.specific.firmicutes_odb10.busco_output_P5.txt)  
+[short_summary.specific.firmicutes_odb10.busco_output_P6.txt](https://github.com/user-attachments/files/24690612/short_summary.specific.firmicutes_odb10.busco_output_P6.txt)  
+[short_summary.specific.firmicutes_odb10.busco_output.txt](https://github.com/user-attachments/files/24690613/short_summary.specific.firmicutes_odb10.busco_output.txt)  
+[short_summary.specific.firmicutes_odb10.busco_output_P1.txt](https://github.com/user-attachments/files/24690614/short_summary.specific.firmicutes_odb10.busco_output_P1.txt)  
+[short_summary.specific.firmicutes_odb10.busco_output_P2.txt](https://github.com/user-attachments/files/24690615/short_summary.specific.firmicutes_odb10.busco_output_P2.txt)  
 
 Le logiciel Busco, permet de donner des informations sur la qualité de l'assemblage. En effet il permet d'avoir des informations sur : 
 - C (Complete) : Le pourcentage de gènes essentiels trouvés  
