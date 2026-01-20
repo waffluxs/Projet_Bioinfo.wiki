@@ -107,8 +107,6 @@ En effet, nous pouvons voir avec ce rapport que la séquence contiendrait une ta
 
 **Conclusion : Ainsi, cet assemblage hybride présente une qualité très bonne**
 
-Cependant, nous pouvons remarquer des incohérences entre les 2 rapports Quast et Busco. En effet, XXX
-
 ## Mapping / Alignement : 
 Nous avons décidé de réaliser un mapping de notre génome complet avec les reads issus d'Illumina afin de vérifier sa précision et sa complétude.  
 
