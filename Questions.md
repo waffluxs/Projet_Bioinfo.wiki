@@ -111,7 +111,7 @@ blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ..
 
 ## Mapping : 
 
-**1) What percentage of your reads map back to your contigs? Why do you think that is ?** 
+**1) What percentage of your reads map back to your contigs? Why do you think that is ?**   
 **Pour le génome :** Lorsque nous avons fais le mapping du génome en mappant les reads issus d’Illumina et notre génome complet, nous obtenons 100% des reads qui ont pu être mapper. En effet, nous pouvons voir dans le fichier “resume_mapping_illumina.txt” que la sequence totale fait 423 660 reads et que le nombre de reads mappé est également de 423 660. Puisque les deux nombres sont identiques, cela veut dire que tous les reads ont trouvé leur place sur l'assemblage. De plus, il y a 99,9% des reads qui sont "properly paired" (423 424 reads), ce qui signifie que les paires-ends sont orientées correctement et à la bonne distance les uns des autres.
  
 **Pour le transcriptome :** D’autre pars, lorsque nous avons fait le mapping des reads du transcriptome sur notre génome complet, nous obtenons des résultats différents.  
