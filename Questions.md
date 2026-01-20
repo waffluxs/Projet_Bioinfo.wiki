@@ -96,14 +96,15 @@ Notre assemblage ne semble ni pire ni meilleur car tous les reads ont tous été
 Pour une étape de correction, ce sont les reads Illumina qui ont servi donc en paired-end puisqu'ils disposent d'une fiabilité presque sure avec une précision très forte permettant de corriger les petites erreurs (Indels et substitutions). En effet, les reads en paired-end offrent une meilleure spécificité pour être mapper correctement sur le génome.
 
 **2) What parameters were used in BWA, and how did they impact the results?**  
-bwa mem : logiciel et algorithme utilisé
-genome_hybride_complet.fasta : génome de référence en fichier fasta
-E745.CHR.paired_dat1.fq / E745.CHR.paired_dat2.fq : fichier fastq (reads Illumina) input
-mapping_illuminaCHR.sam : output en fichier .sam
+bwa mem : logiciel et algorithme utilisé  
+genome_hybride_complet.fasta : génome de référence en fichier fasta  
+E745.CHR.paired_dat1.fq / E745.CHR.paired_dat2.fq : fichier fastq (reads Illumina) input  
+mapping_illuminaCHR.sam : output en fichier .sam  
 
 
 **3) Use BLAST to verify whether all the plasmids have been properly assembled.**   
-En utilisant Blastn, nous avons pu voir avec la commande ci-dessous que les pourcentages d'identités sont tous au dessus de 90% et très proche pour la pluspart de 99% témoignant de la validité des plasmides.
+En utilisant Blastn, nous avons pu voir avec la commande ci-dessous que les pourcentages d'identités sont tous au dessus de 90% et très proche pour la pluspart de 99% témoignant de la validité des plasmides.  
+
 ```
 blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ../../../raw_data/genome/E745.fasta -outfmt 6 > blast_genomecomplet_results.tsv
 ```
