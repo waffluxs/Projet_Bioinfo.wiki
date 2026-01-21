@@ -136,7 +136,7 @@ blastn -query ../../../alignment/Hybrid/genome_hybride_complet.fasta -subject ..
 | ERR1797972 | 267 282  |  265 027  | 97.3% |
 | ERR1797973 | 265 900  | 263 584  | 97.2% |
 | ERR1797974 | 240 416  | 238 505  | 97.5% |
-| **Moyenne** | - | - | **97.23%** |
+| **Moyenne** | 263 982 | 261 747 | **97.23%** |
 
 Ces résultats, ne sont donc pas parfait à 100% car en effet, il existe tout d’abord des bruit de fond, où certains reads de l'ARN sont donc de moins bonne qualité ou trop courts pour être alignés de manière unique. De plus, il y a peut-être la présence de contaminations. En effet il peut y avoir des traces d'ARN provenant de l'environnement ou de la manipulation qui ne correspondent pas à la bactérie étudiée ici. 
 
